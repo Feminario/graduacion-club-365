@@ -81,6 +81,11 @@ h2{font-size:clamp(26px,4vw,38px)}
 .escena{width:100%;border-radius:16px;overflow:hidden;background:#F4E2FD;box-shadow:0 0 0 clamp(5px,1vw,10px) var(--blanco),0 28px 50px -26px rgba(90,50,120,.38)}
 .escena canvas{display:block;width:100%;height:auto}
 
+/* mensaje personal */
+.mensaje{margin:10px 0 0;display:flex;flex-direction:column;align-items:center;gap:12px;max-width:620px}
+.mensaje p{margin:0;font-size:clamp(15px,2.2vw,17px);line-height:1.7;color:var(--tinta)}
+.mensaje figcaption{font-family:var(--display);font-weight:600;font-size:clamp(16px,2.4vw,19px);color:var(--suave)}
+
 /* modales */
 .modal{position:fixed;inset:0;background:rgba(40,38,64,.55);display:grid;place-items:center;z-index:50;padding:16px}
 .modal .caja{background:#fff;border-radius:18px;padding:22px;width:min(420px,100%);display:flex;flex-direction:column;gap:14px;max-height:100%;overflow:auto}
@@ -140,6 +145,10 @@ input[type=range]{width:100%;accent-color:var(--lila-f)}
     <span class="eyebrow">Club 365 · 20 de diciembre de 2026</span>
     <h2>Felicitaciones, graduada</h2>
     <div class="escena"><canvas id="escena" width="1600" height="1000" aria-label="Tu foto de graduación con birrete, junto a Andrea y Tina"></canvas></div>
+    <figure class="mensaje" id="mensaje" hidden>
+      <p id="mensaje-txt"></p>
+      <figcaption>Con todo nuestro cariño, equipo Feminario</figcaption>
+    </figure>
   </section>
 </div>
 
@@ -188,8 +197,23 @@ function decodeHex(h){ try{ return new TextDecoder().decode(new Uint8Array(h.mat
 function nombreDelLink(){
   const h = (location.hash||"").replace(/^#/,"");
   let q = ""; try{ q = new URLSearchParams(location.search).get("d") || ""; }catch(e){}
-  const v = /^d-[0-9a-f]+$/i.test(h) ? h.slice(2) : (/^[0-9a-f]+$/i.test(q) ? q : "");
-  return v ? decodeHex(v) : "";
+  const m = h.match(/^d-([0-9a-f]+?)(?:-([0-9a-f]{32}))?$/i);
+  if(m){ LLAVE = m[2] || ""; return decodeHex(m[1]); }
+  return /^[0-9a-f]+$/i.test(q) ? decodeHex(q) : "";
+}
+let LLAVE = "";
+const MENSAJES = __MSGS__;
+const hexA = h => new Uint8Array(h.match(/../g).map(x=>parseInt(x,16)));
+async function mensajePersonal(){
+  try{
+    if(!LLAVE || !(window.crypto && crypto.subtle)) return "";
+    const k = hexA(LLAVE);
+    const id = [...new Uint8Array(await crypto.subtle.digest("SHA-256", k))].map(b=>b.toString(16).padStart(2,"0")).join("").slice(0,16);
+    const reg = MENSAJES[id]; if(!reg) return "";
+    const key = await crypto.subtle.importKey("raw", k, "AES-GCM", false, ["decrypt"]);
+    const pt = await crypto.subtle.decrypt({name:"AES-GCM", iv:hexA(reg[0])}, key, hexA(reg[1]));
+    return new TextDecoder().decode(pt);
+  }catch(e){ return ""; }
 }
 
 const S = { nombre:nombreDelLink(), img:null, z:1, ox:0, oy:0, birrete:true, capT0:-1, escena:false };
@@ -456,7 +480,7 @@ function textos(fase){
   if(fase === "cerrado"){ h.textContent = primerNombre() + ", llegó tu diploma"; p.textContent = ""; return; }
   h.textContent = "Felicitaciones, " + primerNombre();
   if(!S.img){ p.textContent = "Toca el círculo de tu diploma para agregar tu foto."; n.textContent = "Cuando agregues tu foto podrás descargarlo y publicarlo."; }
-  else { p.textContent = "Así quedó tu diploma. Toca tu foto si quieres acomodarla."; n.textContent = "LinkedIn se abre con el texto listo. Adjunta la imagen de tu diploma y pega en el primer comentario el link de Feminario, que te copiamos al tocar el botón."; }
+  else { p.textContent = "Así quedó tu diploma. Toca tu foto si quieres acomodarla."; n.textContent = ""; }
 }
 
 /* ---------- pergamino ---------- */
@@ -583,6 +607,9 @@ $("cerrar-guardar").addEventListener("click", () => $("modal-guardar").hidden = 
 /* ---------- inicio ---------- */
 placeHot(); addEventListener("resize", placeHot);
 if(!S.nombre){ textos("sin-link"); }
-else { textos("cerrado"); stage.hidden = false; listo.then(() => renderDiploma()); }
+else {
+  textos("cerrado"); stage.hidden = false; listo.then(() => renderDiploma());
+  mensajePersonal().then(m => { if(m){ $("mensaje-txt").textContent = m; $("mensaje").hidden = false; } });
+}
 })();
 </script>

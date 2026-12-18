@@ -17,3 +17,6 @@ Sin link personal la página no muestra ningún diploma: pide abrir el link que 
 - Generar `index.html` con las imágenes incrustadas: edita `build.py` para que apunte a `assets/` y corre `python3 build.py`.
 
 No se guarda ningún dato: la foto nunca sale del navegador de la graduada.
+
+**Mensajes personales**
+Cada graduada ve, debajo de la escena final, el mensaje que Feminario escribió para ella. Los mensajes están cifrados (AES-GCM) en `assets/mensajes.json`: la llave de cada uno viaja solo en su link personal (`#d-<nombre>-<llave>`), así que nadie puede leer los mensajes de las demás desde el código. Las llaves no están en este repo.
