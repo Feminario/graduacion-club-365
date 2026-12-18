@@ -2,178 +2,160 @@
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=MuseoModerno:wght@500;600;700&family=Montserrat:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=MuseoModerno:wght@600;700&family=Montserrat:wght@400;500;600&display=swap">
 <style>
-/* Layout: una sola columna. Diploma original (canvas = lo que se descarga) → dos botones → escena de graduación. */
+/* Layout: una columna, lenguaje visual de las piezas del Club 365 (fondo pastel, títulos MuseoModerno pizarra, mayúsculas espaciadas, estrellas).
+   Diseño de un solo tema (marca), colores explícitos. */
 :root{
-  --lavanda:#E8E9F6; --tinta:#4C4F68; --lila:#C17FDA; --rosa:#F5E3FB;
-  --bg:#F3F3FB; --fg:#2F3147; --muted:#6B6E8A; --card:#FFFFFF; --line:#DADCEE;
-  --btn:#474A63; --btn-fg:#FFFFFF; --soft:#ECEAF8;
-  --display:"MuseoModerno",ui-rounded,"Arial Rounded MT Bold",system-ui,sans-serif;
+  --pizarra:#5A5C7A; --tinta:#4C4F68; --suave:#7A7C98; --lila:#CEA2DD; --lila-f:#B987CF; --pervinca:#C2CBFF; --papel:#E8E9F6; --blanco:#FFFFFF;
+  --display:"MuseoModerno","Montserrat",system-ui,sans-serif;
   --body:"Montserrat",system-ui,-apple-system,"Segoe UI",sans-serif;
+  color-scheme:light;
 }
-@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
-  --bg:#1C1D2B; --fg:#ECEBFA; --muted:#A6A8C6; --card:#262839; --line:#3A3C55;
-  --btn:#D7B4EC; --btn-fg:#22233A; --soft:#2F3046; color-scheme:dark}}
-:root[data-theme="dark"]{
-  --bg:#1C1D2B; --fg:#ECEBFA; --muted:#A6A8C6; --card:#262839; --line:#3A3C55;
-  --btn:#D7B4EC; --btn-fg:#22233A; --soft:#2F3046; color-scheme:dark}
 *{box-sizing:border-box}
-body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;
-  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 56px}
-.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:22px;container-type:inline-size}
-header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
-header.top img{height:30px;width:auto}
-.tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
-h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
-.saludo{display:flex;flex-direction:column;gap:6px;text-align:center;align-items:center}
-.saludo h1{font-size:clamp(28px,4.6vw,42px)}
-.saludo h1 em{font-style:normal;color:var(--lila)}
-.saludo p{margin:0;color:var(--muted)}
-button{font:inherit;cursor:pointer}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:999px;padding:14px 26px;
-  background:var(--btn);color:var(--btn-fg);font-weight:600;font-size:16px;text-decoration:none;transition:transform .15s;min-width:min(260px,100%)}
-.btn:hover{transform:translateY(-1px)}
-.btn.li{background:#0A66C2;color:#fff}
-.btn.ghost{background:transparent;color:var(--fg);box-shadow:inset 0 0 0 1.5px var(--line);min-width:0;padding:10px 18px;font-size:14px}
-.btn svg{width:20px;height:20px;flex:none}
-.btn:focus-visible,.link:focus-visible,.chip:focus-visible,input:focus-visible,.hot:focus-visible{outline:3px solid var(--lila);outline-offset:3px}
-.nombre-form{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;width:min(560px,100%)}
-.nombre-form input{flex:1 1 240px;min-width:0;font:inherit;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:12px 18px}
-.nombre-form .btn{min-width:0}
+html{min-height:100%;background:#F3F2F4 url("__FONDO__") center/cover fixed no-repeat}
+body{min-height:100%;color:var(--tinta);font-family:var(--body);font-size:15px;line-height:1.55;
+  background:transparent;
+  padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:28px 64px}
+.wrap{max-width:1000px;margin:0 auto;display:flex;flex-direction:column;align-items:center;gap:26px;container-type:inline-size}
+.logo{height:30px;width:auto}
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;width:100%}
+.eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--suave);font-weight:600}
+h1,h2{font-family:var(--display);font-weight:600;color:var(--pizarra);text-wrap:balance;margin:0;line-height:1.08;letter-spacing:-.01em}
+h1{font-size:clamp(32px,5.4vw,52px)}
+h2{font-size:clamp(26px,4vw,38px)}
+.hero p{margin:4px 0 0;color:var(--suave);font-size:15px;max-width:46ch}
+.estrella{position:absolute;pointer-events:none;width:clamp(26px,4vw,44px);height:auto}
+.e1{right:4%;top:-6px;transform:rotate(12deg)}
+.e2{left:5%;bottom:-8px;width:clamp(20px,3vw,32px)}
 
-.stage{position:relative;width:100%;--rh:clamp(18px,3.6vw,40px);height:calc(100cqw * 1700 / 2200);transition:height 1.4s cubic-bezier(.65,.05,.3,1)}
-.stage.cerrado{height:calc(var(--rh)*2 + 190px)}
-.papel{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);aspect-ratio:2200/1700;border-radius:4px;overflow:hidden;background:var(--lavanda);box-shadow:0 30px 60px -30px rgba(50,50,100,.45);
-}
+/* ---------- pergamino ---------- */
+.stage{position:relative;width:100%;--rh:clamp(18px,3.2vw,34px);height:calc(100cqw * 1700 / 2200);transition:height 1.4s cubic-bezier(.65,.05,.3,1)}
+.stage.cerrado{height:calc(var(--rh)*2 + 150px);cursor:pointer}
 .ventana{position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;transition:top 1.4s cubic-bezier(.65,.05,.3,1),bottom 1.4s cubic-bezier(.65,.05,.3,1)}
 .stage.cerrado .ventana{top:50%;bottom:50%}
-.papel canvas{display:block;width:100%;height:auto}
-.rollo{position:absolute;left:-2.5%;right:-2.5%;height:var(--rh);border-radius:calc(var(--rh)/2);top:calc(50% - var(--rh));z-index:2;
-  background:linear-gradient(180deg,#FFFFFF 0%,#F1EFFB 28%,#D2CFEC 70%,#ABA7D6 100%);box-shadow:0 10px 20px -10px rgba(60,50,110,.55);
-  transition:top 1.4s cubic-bezier(.65,.05,.3,1),opacity .5s ease}
-.rollo.abajo{top:50%;background:linear-gradient(180deg,#E9E7F8 0%,#D2CFEC 40%,#B3AFDB 80%,#9C98CB 100%)}
-.rollo::before,.rollo::after{content:"";position:absolute;top:-14%;bottom:-14%;width:calc(var(--rh)*.75);border-radius:45%;
-  background:linear-gradient(90deg,#3C3F5E,#6E729A 50%,#3C3F5E)}
-.rollo::before{left:calc(var(--rh)*-.45)} .rollo::after{right:calc(var(--rh)*-.45)}
-.cinta{position:absolute;left:50%;top:calc(50% - var(--rh) - 10px);height:calc(var(--rh)*2 + 20px);width:calc(var(--rh)*1.1);transform:translateX(-50%);z-index:3;
-  background:linear-gradient(90deg,#B06FD0,#D7A9EA 50%,#B06FD0);border-radius:4px;transition:opacity .35s,transform .5s}
-.sello{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;width:calc(var(--rh)*2.3);height:calc(var(--rh)*2.3);border-radius:50%;border:0;padding:0;
-  background:radial-gradient(circle at 35% 30%,#E8C3F5,#B572D3 58%,#8E4FB0);color:#fff;font-family:var(--display);font-weight:700;font-size:calc(var(--rh)*1.05);
-  display:grid;place-items:center;box-shadow:0 8px 20px rgba(80,30,110,.35),inset 0 -5px 10px rgba(0,0,0,.18);transition:opacity .35s,transform .5s;cursor:pointer}
-.stage.cerrado .rollo,.stage.cerrado .cinta,.stage.cerrado .sello{animation:flota 2.6s ease-in-out infinite}
-.stage.cerrado .sello{animation-name:flotaSello}
-@keyframes flota{50%{translate:0 -6px}} @keyframes flotaSello{50%{translate:0 -6px}}
-.invita{position:absolute;left:0;right:0;top:calc(50% + var(--rh) + 26px);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:4;transition:opacity .3s}
-.stage.abierto .invita{opacity:0;pointer-events:none}
-.stage.abierto .cinta{opacity:0;transform:translateX(-50%) scaleY(1.6)}
-.stage.abierto .sello{opacity:0;transform:translate(-50%,-50%) scale(1.7) rotate(25deg)}
-.stage.abierto .rollo.arriba{top:calc(var(--rh)*-.5)}
 .stage.listo .ventana{overflow:visible}
+.papel{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);aspect-ratio:2200/1700;background:var(--papel);border-radius:6px;
+  box-shadow:0 0 0 clamp(5px,1vw,10px) var(--blanco),0 28px 50px -26px rgba(80,70,130,.38)}
+.papel canvas{display:block;width:100%;height:auto;border-radius:6px}
+.rollo{position:absolute;left:-1.5%;right:-1.5%;height:var(--rh);top:calc(50% - var(--rh));z-index:2;border-radius:calc(var(--rh)/2);
+  background:linear-gradient(180deg,#FBFBFE 0%,#EEEFF9 45%,#D9DCF2 100%);border:1px solid #CDD1EE;box-shadow:0 6px 14px -8px rgba(70,60,120,.35);
+  transition:top 1.4s cubic-bezier(.65,.05,.3,1),opacity .4s ease}
+.rollo.abajo{top:50%;background:linear-gradient(180deg,#EEEFF9 0%,#DEE0F4 55%,#CCD0EE 100%)}
+.rollo::before,.rollo::after{content:"";position:absolute;top:-10%;bottom:-10%;width:calc(var(--rh)*.42);border-radius:calc(var(--rh)*.2);background:var(--pizarra)}
+.rollo::before{left:calc(var(--rh)*-.3)} .rollo::after{right:calc(var(--rh)*-.3)}
+.cinta{position:absolute;left:50%;top:calc(50% - var(--rh) - 6px);height:calc(var(--rh)*2 + 12px);width:calc(var(--rh)*.8);transform:translateX(-50%);z-index:3;background:var(--lila);transition:opacity .3s}
+.sello{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;width:calc(var(--rh)*2.4);height:calc(var(--rh)*2.4);border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:var(--lila-f);display:grid;place-items:center;box-shadow:0 6px 16px -4px rgba(110,60,140,.45);transition:opacity .35s,transform .5s}
+.sello img{width:52%;height:auto;filter:brightness(0) invert(1)}
+.sello::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--lila);animation:latido 2s ease-out infinite}
+@keyframes latido{from{transform:scale(.92);opacity:1}to{transform:scale(1.35);opacity:0}}
+.pista{position:absolute;left:0;right:0;top:calc(50% + var(--rh) + 22px);text-align:center;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--suave);font-weight:600;transition:opacity .3s}
+.stage.abierto .pista,.stage.abierto .cinta{opacity:0}
+.stage.abierto .sello{opacity:0;transform:translate(-50%,-50%) scale(1.5)}
+.stage.abierto .sello::after{animation:none}
+.stage.abierto .rollo.arriba{top:calc(var(--rh)*-.5)}
 .stage.abierto .rollo.abajo{top:calc(100% - var(--rh)*.5)}
 .stage.listo .rollo{opacity:0}
 .stage.cerrado .hot{visibility:hidden}
-.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(640px,100%)}
-.duo .btn{min-width:0;padding:14px 12px;font-size:clamp(13px,3.6vw,16px)}
-.hot{position:absolute;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0}
-.hot span{background:rgba(76,79,104,.9);color:#fff;font-weight:600;font-size:clamp(9px,1.25vw,13px);padding:5px 10px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .2s}
+.sello:focus-visible,.btn:focus-visible,.hot:focus-visible{outline:3px solid var(--lila-f);outline-offset:3px}
+
+/* zona de la foto en el diploma */
+.hot{position:absolute;border-radius:50%;border:0;background:transparent;padding:0;cursor:pointer;display:grid;place-items:center}
+.hot.vacio::before{content:"";position:absolute;inset:6%;border-radius:50%;border:2px solid var(--lila-f);animation:latido 2s ease-out infinite}
+.hot span{position:relative;background:var(--pizarra);color:#fff;font-family:var(--body);font-weight:600;font-size:clamp(9px,1.2vw,12px);padding:4px 10px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .2s}
 .hot.vacio span,.hot:hover span,.hot:focus-visible span{opacity:1}
 
-.acciones{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center}
-.fila{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
-.nota{font-size:13px;color:var(--muted);margin:0;max-width:60ch}
-.link{background:none;border:0;color:var(--muted);text-decoration:underline;text-underline-offset:3px;font-size:13.5px;padding:4px}
+/* acciones */
+.acciones{display:flex;flex-direction:column;align-items:center;gap:12px;text-align:center;width:100%}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(600px,100%)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;border-radius:12px;padding:15px 14px;
+  background:var(--pizarra);color:#fff;font-family:var(--body);font-weight:600;font-size:clamp(13px,3.5vw,15.5px);text-decoration:none;cursor:pointer;transition:background .15s,transform .15s}
+.btn:hover{transform:translateY(-1px);background:#4C4E6B}
+.btn.li{background:#0A66C2} .btn.li:hover{background:#0957A6}
+.btn svg{width:19px;height:19px;flex:none}
+.btn[disabled],.btn[aria-disabled="true"]{opacity:.4;cursor:not-allowed;transform:none}
+.nota{font-size:13px;color:var(--suave);margin:0;max-width:56ch}
 
-#escena-sec{display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
-#escena-sec h2{font-size:clamp(24px,4vw,36px)}
-.escena{width:100%;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(90,50,120,.45);background:#F4E2FD}
+/* escena */
+#escena-sec{display:flex;flex-direction:column;align-items:center;gap:16px;width:100%;text-align:center}
+.escena{width:100%;border-radius:16px;overflow:hidden;background:#F4E2FD;box-shadow:0 0 0 clamp(5px,1vw,10px) var(--blanco),0 28px 50px -26px rgba(90,50,120,.38)}
 .escena canvas{display:block;width:100%;height:auto}
-.chip{border:1.5px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600}
-.chip[aria-pressed="true"]{background:var(--lila);border-color:var(--lila);color:#fff}
 
-.modal{position:fixed;inset:0;background:rgba(20,20,40,.62);display:grid;place-items:center;z-index:50;padding:16px}
-.modal .caja{background:var(--card);border-radius:20px;padding:22px;width:min(440px,100%);display:flex;flex-direction:column;gap:14px;max-height:100%;overflow:auto}
-.modal h2{font-size:22px}
-.visor{position:relative;width:100%;max-width:320px;aspect-ratio:1;margin:0 auto;touch-action:none;cursor:grab;user-select:none}
+/* modales */
+.modal{position:fixed;inset:0;background:rgba(40,38,64,.55);display:grid;place-items:center;z-index:50;padding:16px}
+.modal .caja{background:#fff;border-radius:18px;padding:22px;width:min(420px,100%);display:flex;flex-direction:column;gap:14px;max-height:100%;overflow:auto}
+.modal h2{font-size:24px}
+.visor{position:relative;width:100%;max-width:300px;aspect-ratio:1;margin:0 auto;touch-action:none;cursor:grab;user-select:none}
 .visor:active{cursor:grabbing}
 .visor canvas{width:100%;height:100%;display:block}
-input[type=range]{width:100%;accent-color:var(--lila)}
-.fila-fin{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap}
+input[type=range]{width:100%;accent-color:var(--lila-f)}
+.fila-fin{display:flex;gap:10px;justify-content:flex-end}
+.fila-fin .btn{padding:11px 18px}
+.btn.ghost{background:transparent;color:var(--tinta);box-shadow:inset 0 0 0 1.5px #DADCEE}
 .guardar img{width:100%;border-radius:8px}
 .toast{position:fixed;left:50%;bottom:calc(24px + env(safe-area-inset-bottom,0px));transform:translateX(-50%) translateY(30px);opacity:0;max-width:calc(100% - 32px);text-align:center;
-  background:#474A63;color:#fff;padding:10px 18px;border-radius:18px;font-weight:600;font-size:14px;transition:.3s;z-index:60;pointer-events:none}
+  background:var(--pizarra);color:#fff;padding:10px 18px;border-radius:12px;font-weight:600;font-size:14px;transition:.3s;z-index:60;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
 #confeti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
-@media (prefers-reduced-motion:reduce){.stage,.ventana,.papel,.rollo,.cinta,.sello{transition:none!important;animation:none!important}}
+@media (prefers-reduced-motion:reduce){.stage,.ventana,.rollo,.cinta,.sello{transition:none!important}.sello::after,.hot.vacio::before{animation:none}}
 </style>
 
 <canvas id="confeti" aria-hidden="true"></canvas>
 <div class="wrap">
-  <header class="top">
-    <img src="__LOGO__" alt="Feminario">
-    <span class="tag">Graduación · Club 365 · 2026</span>
-  </header>
+  <img class="logo" src="__LOGO__" alt="Feminario">
 
-  <section class="saludo">
-    <h1 id="saludo">Llegó tu diploma del <em>Club 365</em></h1>
-    <p id="saludo-p">Toca el pergamino para abrirlo.</p>
-    <form class="nombre-form" id="nombre-form" hidden>
-      <input type="text" id="nombre-input" autocomplete="name" placeholder="Escribe tu nombre y apellido" maxlength="60" aria-label="Tu nombre para el diploma">
-    </form>
+  <section class="hero">
+    <img class="estrella e1" src="__E1__" alt="">
+    <img class="estrella e2" src="__E2__" alt="">
+    <span class="eyebrow">Club 365 · Graduación 2026</span>
+    <h1 id="saludo">Llegó tu diploma</h1>
+    <p id="saludo-p"></p>
   </section>
 
-  <div class="stage cerrado" id="stage">
+  <div class="stage cerrado" id="stage" hidden>
     <div class="ventana"><div class="papel" id="papel">
       <canvas id="diploma" width="2200" height="1700" aria-label="Tu diploma del Club 365"></canvas>
-      <button class="hot vacio" id="hot-foto" aria-label="Agregar tu foto"><span>＋ Tu foto</span></button>
+      <button class="hot vacio" id="hot-foto" aria-label="Agregar tu foto"><span>Toca para agregar tu foto</span></button>
     </div></div>
     <div class="rollo arriba"></div>
     <div class="rollo abajo"></div>
     <div class="cinta"></div>
-    <button class="sello" id="sello" aria-label="Abrir mi diploma">F</button>
-    <div class="invita"><button class="btn" id="abrir">Abrir mi diploma</button></div>
+    <button class="sello" id="sello" aria-label="Abrir mi diploma"><img src="__WM__" alt=""></button>
+    <div class="pista">Toca el sello para abrirlo</div>
   </div>
 
   <section class="acciones" id="acciones" hidden>
-    <div id="sin-foto" class="acciones">
-      <button class="btn" id="agregar">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
-        Agregar mi foto
+    <div class="duo">
+      <button class="btn" id="descargar" disabled>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
+        Descargar diploma
       </button>
-      <p class="nota">Tu foto va en el círculo del diploma. Después la acomodas como quieras.</p>
+      <a class="btn li" id="linkedin" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6v5.55h-4v-4.92c0-1.17-.02-2.68-1.64-2.68-1.64 0-1.89 1.28-1.89 2.6v5h-4z"/></svg>
+        Publicar en LinkedIn
+      </a>
     </div>
-    <div id="con-foto" class="acciones" hidden>
-      <div class="duo">
-        <button class="btn" id="descargar">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
-          Descargar diploma
-        </button>
-        <a class="btn li" id="linkedin" href="https://www.linkedin.com/feed/?shareActive=true" target="_blank" rel="noopener">
-          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4v11H3zM9.5 9.75h3.8v1.5h.06c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.77 2.6 4.77 6v5.55h-4v-4.92c0-1.17-.02-2.68-1.64-2.68-1.64 0-1.89 1.28-1.89 2.6v5h-4z"/></svg>
-          Publicar en LinkedIn
-        </a>
-      </div>
-      <p class="nota" id="nota-li">LinkedIn se abre con el texto listo. Adjunta tu diploma y pega en el primer comentario el link de Feminario: te lo copiamos al tocar el botón.</p>
-      <button class="link" id="reacomodar">Cambiar o acomodar mi foto</button>
-    </div>
+    <p class="nota" id="nota"></p>
   </section>
 
   <section id="escena-sec" hidden>
-    <h2>¡Felicitaciones, graduada! 🎓</h2>
-    <div class="escena"><canvas id="escena" width="1600" height="1000" aria-label="Tu foto de graduación con toga y birrete"></canvas></div>
+    <span class="eyebrow">Club 365 · 20 de diciembre de 2026</span>
+    <h2>Felicitaciones, graduada</h2>
+    <div class="escena"><canvas id="escena" width="1600" height="1000" aria-label="Tu foto de graduación con birrete, junto a Andrea y Tina"></canvas></div>
   </section>
 </div>
 
 <div class="modal" id="modal-recorte" hidden role="dialog" aria-modal="true" aria-labelledby="rt">
   <div class="caja">
     <h2 id="rt">Acomoda tu foto</h2>
-    <p class="nota" style="margin:0">Arrastra para mover. Usa la barra para acercar o alejar. Así exactamente quedará en tu diploma.</p>
-    <div class="visor" id="visor"><canvas id="visor-c" width="640" height="640"></canvas></div>
+    <p class="nota" style="margin:0">Arrástrala para moverla y usa la barra para acercar o alejar. Así quedará en tu diploma.</p>
+    <div class="visor" id="visor"><canvas id="visor-c" width="600" height="600"></canvas></div>
     <label for="zoom" class="nota">Alejar · Acercar</label>
     <input type="range" id="zoom" min="0.6" max="3" step="0.01" value="1">
     <div class="fila-fin">
       <button class="btn ghost" id="cancelar">Cancelar</button>
-      <button class="btn" id="usar" style="min-width:0">Usar esta foto</button>
+      <button class="btn" id="usar">Usar esta foto</button>
     </div>
   </div>
 </div>
@@ -181,14 +163,15 @@ input[type=range]{width:100%;accent-color:var(--lila)}
 
 <div class="modal" id="modal-guardar" hidden role="dialog" aria-modal="true" aria-labelledby="gt">
   <div class="caja guardar">
-    <h2 id="gt">Guarda tu imagen</h2>
-    <p class="nota" style="margin:0">Mantén presionada la imagen (celular) o haz clic derecho → “Guardar imagen” (computador).</p>
-    <img id="img-guardar" alt="Imagen para guardar">
-    <div class="fila-fin"><button class="btn" id="cerrar-guardar" style="min-width:0">Listo</button></div>
+    <h2 id="gt">Guarda tu diploma</h2>
+    <p class="nota" style="margin:0">Mantén presionada la imagen (celular) o haz clic derecho y elige “Guardar imagen” (computador).</p>
+    <img id="img-guardar" alt="Tu diploma">
+    <div class="fila-fin"><button class="btn" id="cerrar-guardar">Listo</button></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 (() => {
 const LOGO_SRC = "__LOGO__", SPARK_SRC = "__SPARK__", WM_SRC = "__WM__", FUND_SRC = "__FUND__";
@@ -211,14 +194,8 @@ function nombreDelLink(){
   const v = /^d-[0-9a-f]+$/i.test(h) ? h.slice(2) : (/^[0-9a-f]+$/i.test(q) ? q : "");
   return v ? decodeHex(v) : "";
 }
-function titulo(s){
-  if(s !== s.toLowerCase() && s !== s.toUpperCase()) return s;   // respeta lo que escribió con mayúsculas
-  const menores = new Set(["de","del","la","las","los","y","e"]);
-  return s.toLowerCase().split(" ").map((w,i)=> (i>0 && menores.has(w)) ? w : w.charAt(0).toUpperCase()+w.slice(1)).join(" ");
-}
-function hashStr(s){ let x=0; for(const ch of s) x = (x*31 + ch.codePointAt(0))>>>0; return x; }
 
-const S = { nombre:nombreDelLink(), img:null, z:1, ox:0, oy:0, birrete:true, toga:true, capT0:-1, togaT0:-1, escena:false };
+const S = { nombre:nombreDelLink(), img:null, z:1, ox:0, oy:0, birrete:true, capT0:-1, escena:false };
 
 /* ---------- recursos ---------- */
 const loadImg = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
@@ -309,32 +286,11 @@ function drawDiploma(ctx){
     ctx.beginPath(); ctx.ellipse(cx, cy+0.8*r, 0.62*r, 0.5*r, 0, Math.PI, 0); ctx.lineTo(cx+0.62*r,cy+r); ctx.lineTo(cx-0.62*r,cy+r); ctx.fill();
   }
   ctx.restore();
-  ctx.strokeStyle = "#CEA2DD"; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(cx,cy,r+5,0,Math.PI*2); ctx.stroke();
+  ctx.strokeStyle = "#CEA2DD"; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(cx,cy,r+2,0,Math.PI*2); ctx.stroke();
   ctx.restore();
 }
 
-/* ---------- toga y birrete (estilo de la invitación: negro + borla dorada) ---------- */
-function drawToga(ctx, cx, cy, r, p){
-  if(p<=0) return;
-  ctx.save(); ctx.translate(0, (1-easeOut(p))*r*0.9); ctx.globalAlpha = clamp01(p*3);
-  const top = cy + 0.5*r;
-  ctx.fillStyle = "#1F1F2B";
-  ctx.beginPath();
-  ctx.moveTo(cx-1.1*r, cy+1.2*r); ctx.lineTo(cx-1.05*r, top+0.28*r);
-  ctx.quadraticCurveTo(cx-0.75*r, top+0.02*r, cx-0.3*r, top-0.02*r);
-  ctx.lineTo(cx, top+0.42*r); ctx.lineTo(cx+0.3*r, top-0.02*r);
-  ctx.quadraticCurveTo(cx+0.75*r, top+0.02*r, cx+1.05*r, top+0.28*r);
-  ctx.lineTo(cx+1.1*r, cy+1.2*r); ctx.closePath(); ctx.fill();
-  ctx.strokeStyle = "#34344A"; ctx.lineWidth = r*0.025;
-  for(const k of [-0.62,0.62]){ ctx.beginPath(); ctx.moveTo(cx+k*r, top+0.2*r); ctx.quadraticCurveTo(cx+k*1.05*r, top+0.4*r, cx+k*0.95*r, cy+1.1*r); ctx.stroke(); }
-  for(const s of [-1,1]){
-    ctx.fillStyle = "#B9BDF6";
-    ctx.beginPath(); ctx.moveTo(cx+s*0.3*r, top-0.02*r); ctx.lineTo(cx+s*0.46*r, top); ctx.lineTo(cx+s*0.25*r, cy+1.1*r); ctx.lineTo(cx+s*0.07*r, cy+1.1*r); ctx.lineTo(cx+s*0.035*r, top+0.36*r); ctx.closePath(); ctx.fill();
-    ctx.strokeStyle = "#E7B85A"; ctx.lineWidth = r*0.018;
-    ctx.beginPath(); ctx.moveTo(cx+s*0.46*r, top); ctx.lineTo(cx+s*0.25*r, cy+1.1*r); ctx.stroke();
-  }
-  ctx.restore();
-}
+/* ---------- birrete (estilo de la invitación: negro + borla dorada) ---------- */
 function drawCap(ctx, cx, cy, r, p, now){
   if(p<=0) return;
   const w = 1.02*r, hh = w*0.34;
@@ -409,14 +365,13 @@ function drawEscena(ctx, now, estatico){
   // Andrea y Tina celebrando (recorte de la invitación del evento)
   if(FUND){ const fw = 930, fh = fw*FUND.naturalHeight/FUND.naturalWidth; ctx.drawImage(FUND, SW - fw - 30, SH - fh, fw, fh); }
 
-  // foto con toga y birrete
+  // foto con birrete
   const {cx,cy,r} = SP;
-  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(cx,cy,r+14,0,Math.PI*2); ctx.fill();
+  ctx.fillStyle = "#fff"; ctx.beginPath(); ctx.arc(cx,cy,r+8,0,Math.PI*2); ctx.fill();
   ctx.save(); ctx.beginPath(); ctx.arc(cx,cy,r,0,Math.PI*2); ctx.clip();
   if(S.img) drawPhoto(ctx, cx, cy, r);
-  if(S.toga) drawToga(ctx, cx, cy, r, estatico || S.togaT0<0 ? 1 : clamp01((now - S.togaT0)/900));
   ctx.restore();
-  ctx.strokeStyle = "#CEA2DD"; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(cx,cy,r+14,0,Math.PI*2); ctx.stroke();
+  ctx.strokeStyle = "#CEA2DD"; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx,cy,r+8,0,Math.PI*2); ctx.stroke();
   if(S.birrete) drawCap(ctx, cx, cy, r, estatico || S.capT0<0 ? 1 : clamp01((now - S.capT0)/1100), estatico ? S.capT0+1e5 : now);
   drawScroll(ctx, cx - r*0.95, cy + r*0.78, -0.5, 0.95);
 
@@ -436,13 +391,12 @@ const ec = $("escena"), ectx = ec.getContext("2d");
 function renderDiploma(){ drawDiploma(dctx); }
 let escenaAnim = false;
 function loopEscena(){
-  const now = performance.now();
-  drawEscena(ectx, now, false);
+  drawEscena(ectx, performance.now(), false);
   if(S.escena && !reduce) requestAnimationFrame(loopEscena); else escenaAnim = false;
 }
 function startEscena(){ if(!escenaAnim){ escenaAnim = true; requestAnimationFrame(loopEscena); } }
 function placeHot(){
-  const hot = $("hot-foto"), k = 1.12;
+  const hot = $("hot-foto"), k = 1.1;
   hot.style.left = ((PH.cx-PH.r*k)/W*100)+"%"; hot.style.top = ((PH.cy-PH.r*k)/H*100)+"%";
   hot.style.width = (2*PH.r*k/W*100)+"%"; hot.style.height = (2*PH.r*k/H*100)+"%";
 }
@@ -453,7 +407,7 @@ function resizeCf(){ cf.width = innerWidth*dpr(); cf.height = innerHeight*dpr();
 addEventListener("resize", resizeCf); resizeCf();
 function confeti(x, y, n=160){
   if(reduce) return;
-  const cols = ["#C17FDA","#CEA2DD","#8086B8","#BBC0F7","#E7B85A","#F2A7C3","#1E1E2A"];
+  const cols = ["#CEA2DD","#B987CF","#8086B8","#C2CBFF","#E7B85A","#E3F1BC","#5A5C7A"];
   for(let i=0;i<n;i++){ const a = Math.random()*Math.PI*2, v = 6+Math.random()*11;
     piezas.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-7,w:6+Math.random()*7,h:9+Math.random()*9,rot:Math.random()*6,vr:(Math.random()-.5)*.35,c:cols[i%cols.length],life:0,round:Math.random()<.3}); }
   if(!cfAnim){ cfAnim = true; requestAnimationFrame(tickCf); }
@@ -473,10 +427,10 @@ function tickCf(){
 function confetiEn(canvas, px, py, n){ const b = canvas.getBoundingClientRect(); confeti(b.left + px*b.width, b.top + py*b.height, n); }
 
 /* ---------- toast / copiar ---------- */
-let tt; function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("on"),3200); }
+let tt; function toast(m){ const t=$("toast"); t.textContent=m; t.classList.add("on"); clearTimeout(tt); tt=setTimeout(()=>t.classList.remove("on"),3400); }
 async function copiar(txt){ try{ await navigator.clipboard.writeText(txt); return true; }catch(e){ return false; } }
 
-/* ---------- caption de LinkedIn ---------- */
+/* ---------- texto de LinkedIn ---------- */
 function caption(){
   return `🎓 Hoy me gradúo del Club 365 de Feminario.
 
@@ -496,50 +450,35 @@ Gracias @Feminario por este año. Si tú también quieres empezar, te dejo el li
 }
 function actualizarLinkedIn(){ $("linkedin").href = "https://www.linkedin.com/feed/?shareActive=true&text=" + encodeURIComponent(caption()); }
 
-/* ---------- arranque / pergamino ---------- */
+/* ---------- textos de estado ---------- */
 const stage = $("stage");
-function saludo(abierto){
-  const h = $("saludo"), p = $("saludo-p"); h.textContent = "";
-  const first = S.nombre ? S.nombre.split(/\s+/)[0] : "";
-  const em = document.createElement("em"); em.textContent = "Club 365";
-  if(!abierto){
-    h.append(document.createTextNode(first ? first + ", llegó tu diploma del " : "Llegó tu diploma del ")); h.append(em);
-    p.textContent = S.nombre ? "Toca el pergamino para abrirlo." : "Escribe tu nombre y abre tu pergamino.";
-    $("nombre-form").hidden = !!S.nombre;
-  } else {
-    h.append(document.createTextNode(first + ", este es tu diploma del ")); h.append(em);
-    p.textContent = S.img ? "Descárgalo y compártelo en LinkedIn." : "Toca el círculo para agregar tu foto.";
-    $("nombre-form").hidden = true;
-  }
+const primerNombre = () => S.nombre.split(/\s+/)[0];
+function textos(fase){
+  const h = $("saludo"), p = $("saludo-p"), n = $("nota");
+  if(fase === "sin-link"){ h.textContent = "Este diploma es personal"; p.textContent = "Ábrelo desde el link que te enviamos por WhatsApp o por correo."; return; }
+  if(fase === "cerrado"){ h.textContent = primerNombre() + ", llegó tu diploma"; p.textContent = "Un año construyendo tu autonomía económica merece abrirse con calma."; return; }
+  h.textContent = "Felicitaciones, " + primerNombre();
+  if(!S.img){ p.textContent = "Toca el círculo de tu diploma para agregar tu foto."; n.textContent = "Cuando agregues tu foto podrás descargarlo y publicarlo."; }
+  else { p.textContent = "Así quedó tu diploma. Toca tu foto si quieres acomodarla."; n.textContent = "LinkedIn se abre con el texto listo. Adjunta la imagen de tu diploma y pega en el primer comentario el link de Feminario, que te copiamos al tocar el botón."; }
 }
+
+/* ---------- pergamino ---------- */
 let abriendo = false;
 async function abrir(){
-  if(abriendo) return;
-  if(!S.nombre){
-    const v = $("nombre-input").value.trim().replace(/\s+/g," ");
-    if(v.length < 3){ $("nombre-input").focus(); toast("Escribe tu nombre para el diploma"); return; }
-    S.nombre = titulo(v);
-  }
-  abriendo = true;
+  if(abriendo) return; abriendo = true;
   await listo; renderDiploma(); actualizarLinkedIn();
   stage.classList.remove("cerrado"); stage.classList.add("abierto");
-  saludo(true);
-  setTimeout(() => confetiEn(dc, .5, .5, 160), reduce ? 0 : 900);
-  setTimeout(() => { stage.classList.add("listo"); $("acciones").hidden = false; $("hot-foto").focus({preventScroll:true}); }, reduce ? 0 : 1500);
+  textos("abierto");
+  setTimeout(() => confetiEn(dc, .5, .45, 160), reduce ? 0 : 900);
+  setTimeout(() => { stage.classList.add("listo"); $("acciones").hidden = false; }, reduce ? 0 : 1500);
 }
-$("abrir").addEventListener("click", abrir);
-$("sello").addEventListener("click", abrir);
-$("nombre-form").addEventListener("submit", e => { e.preventDefault(); abrir(); });
+stage.addEventListener("click", e => { if(stage.classList.contains("cerrado")) abrir(); });
 
 /* ---------- foto y recorte ---------- */
 const visor = $("visor"), vc = $("visor-c"), vctx = vc.getContext("2d");
 let T = null;
-function pedirFoto(){
-  $("archivo").value = ""; $("archivo").click();
-}
-$("agregar").addEventListener("click", pedirFoto);
-$("hot-foto").addEventListener("click", () => S.img ? abrirRecorte(true) : pedirFoto());
-$("reacomodar").addEventListener("click", () => S.img ? abrirRecorte(true) : pedirFoto());
+function pedirFoto(){ $("archivo").value = ""; $("archivo").click(); }
+$("hot-foto").addEventListener("click", e => { e.stopPropagation(); S.img ? abrirRecorte(true) : pedirFoto(); });
 $("archivo").addEventListener("change", e => { const f = e.target.files && e.target.files[0]; if(f) leerArchivo(f); });
 $("papel").addEventListener("dragover", e => e.preventDefault());
 $("papel").addEventListener("drop", e => { e.preventDefault(); const f = e.dataTransfer.files && e.dataTransfer.files[0]; if(f) leerArchivo(f); });
@@ -555,19 +494,19 @@ function abrirRecorte(reabrir){
   $("zoom").value = T.z; $("modal-recorte").hidden = false; drawVisor(); $("usar").focus();
 }
 function drawVisor(){
-  const s = vc.width, r = s/2 - 24, cx = s/2, cy = s/2;
+  const s = vc.width, r = s/2 - 20, cx = s/2, cy = s/2;
   const keep = {img:S.img, z:S.z, ox:S.ox, oy:S.oy}; Object.assign(S, T);
   vctx.clearRect(0,0,s,s);
   vctx.save(); vctx.globalAlpha = .3; drawPhoto(vctx, cx, cy, r); vctx.restore();
   vctx.save(); vctx.beginPath(); vctx.arc(cx,cy,r,0,Math.PI*2); vctx.clip(); drawPhoto(vctx, cx, cy, r); vctx.restore();
-  vctx.strokeStyle = "#CEA2DD"; vctx.lineWidth = 8; vctx.beginPath(); vctx.arc(cx,cy,r+4,0,Math.PI*2); vctx.stroke();
+  vctx.strokeStyle = "#CEA2DD"; vctx.lineWidth = 3; vctx.beginPath(); vctx.arc(cx,cy,r+1.5,0,Math.PI*2); vctx.stroke();
   Object.assign(S, keep);
 }
 let drag = null;
 visor.addEventListener("pointerdown", e => { if(!T) return; visor.setPointerCapture(e.pointerId); drag = {x:e.clientX, y:e.clientY, ox:T.ox, oy:T.oy}; });
 visor.addEventListener("pointermove", e => {
   if(!drag) return;
-  const rect = visor.getBoundingClientRect(), diam = rect.width * ((vc.width/2-24)*2/vc.width);
+  const rect = visor.getBoundingClientRect(), diam = rect.width * ((vc.width/2-20)*2/vc.width);
   [T.ox, T.oy] = clampOff(T.img, T.z, drag.ox + (e.clientX-drag.x)/diam, drag.oy + (e.clientY-drag.y)/diam); drawVisor();
 });
 ["pointerup","pointercancel"].forEach(ev => visor.addEventListener(ev, () => drag = null));
@@ -577,64 +516,76 @@ $("cancelar").addEventListener("click", () => { $("modal-recorte").hidden = true
 $("usar").addEventListener("click", () => {
   Object.assign(S, {img:T.img, z:T.z, ox:T.ox, oy:T.oy}); T = null;
   $("modal-recorte").hidden = true;
-  $("hot-foto").classList.remove("vacio"); $("hot-foto").querySelector("span").textContent = "Acomodar";
-  $("sin-foto").hidden = true; $("con-foto").hidden = false;
-  renderDiploma(); saludo(true);
+  $("hot-foto").classList.remove("vacio"); $("hot-foto").setAttribute("aria-label","Acomodar tu foto"); $("hot-foto").querySelector("span").textContent = "Acomodar foto";
+  $("descargar").disabled = false; $("linkedin").removeAttribute("aria-disabled");
+  renderDiploma(); textos("abierto");
   confetiEn(dc, PH.cx/W, PH.cy/H, 90);
   if(S.escena) celebrar();
 });
 document.addEventListener("keydown", e => { if(e.key==="Escape"){ $("modal-recorte").hidden = true; $("modal-guardar").hidden = true; } });
 
-/* ---------- celebración (después de descargar / publicar) ---------- */
+/* ---------- celebración (después de descargar o publicar) ---------- */
 function celebrar(){
-  const now = performance.now();
-  S.togaT0 = S.toga ? now : -1; S.capT0 = S.birrete ? now + 350 : -1;
+  S.capT0 = performance.now() + 250;
   startEscena();
-  setTimeout(() => confetiEn(ec, SP.cx/SW, SP.cy/SH, 180), 950);
-  setTimeout(() => { confetiEn(ec, .15, .2, 70); confetiEn(ec, .85, .2, 70); }, 1200);
+  setTimeout(() => confetiEn(ec, SP.cx/SW, SP.cy/SH, 180), 850);
+  setTimeout(() => { confetiEn(ec, .15, .2, 70); confetiEn(ec, .85, .2, 70); }, 1100);
 }
 function mostrarEscena(){
   if(S.escena) return;
-  S.escena = true;
-  $("escena-sec").hidden = false;
-  setTimeout(() => {
-    $("escena-sec").scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"center"});
-    setTimeout(celebrar, reduce ? 0 : 450);
-  }, 60);
+  S.escena = true; $("escena-sec").hidden = false;
+  setTimeout(() => { $("escena-sec").scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"center"}); setTimeout(celebrar, reduce ? 0 : 450); }, 60);
 }
-/* ---------- descargar ---------- */
-function exportar(draw, w, h){ return new Promise(res => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")); c.toBlob(b => res(b), "image/png"); }); }
+
+/* ---------- descargar: PDF del diploma (con la foto) y PNG para LinkedIn ---------- */
 const limpio = s => (s||"Feminario").replace(/[\\/:*?"<>|]/g,"");
-async function guardar(blob, nombre){
+function lienzoFinal(){ const c = document.createElement("canvas"); c.width = W; c.height = H; drawDiploma(c.getContext("2d")); return c; }
+const aBlob = (c, type, q) => new Promise(res => c.toBlob(b => res(b), type, q));
+function mostrarParaGuardar(blob){ $("img-guardar").src = URL.createObjectURL(blob); $("modal-guardar").hidden = false; }
+async function guardar(blob, nombre, respaldoPng){
   if(window.claude && typeof window.claude.use === "function"){
     let d = null; try{ d = await window.claude.use("downloads"); }catch(e){}
     if(d){ try{ await d.save({filename:nombre, data:blob}); return true; }catch(e){ if(e && e.code==="declined") return false; } }
-    $("img-guardar").src = URL.createObjectURL(blob); $("modal-guardar").hidden = false; return true;
+    mostrarParaGuardar(respaldoPng || blob); return true;
   }
   try{ const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = nombre; document.body.appendChild(a); a.click(); a.remove(); return true; }
-  catch(e){ $("img-guardar").src = URL.createObjectURL(blob); $("modal-guardar").hidden = false; return true; }
+  catch(e){ mostrarParaGuardar(respaldoPng || blob); return true; }
 }
-let descargado = false;
-async function descargarDiploma(){
-  const blob = await exportar(ctx => drawDiploma(ctx), W, H);
-  const ok = await guardar(blob, "Diploma Club 365 - " + limpio(S.nombre) + ".png");
-  if(ok) descargado = true;
-  return ok;
+async function pdfDiploma(c){
+  const J = window.jspdf && window.jspdf.jsPDF;
+  if(!J) return null;
+  const doc = new J({orientation:"landscape", unit:"pt", format:[792,612], compress:true});
+  doc.setProperties({title:"Diploma Club 365 - " + S.nombre, author:"Feminario", subject:"Construyó su autonomía económica"});
+  doc.addImage(c.toDataURL("image/jpeg", 0.95), "JPEG", 0, 0, 792, 612, undefined, "FAST");
+  return doc.output("blob");
+}
+let pngDescargado = false;
+async function descargarPNG(){
+  const c = lienzoFinal(); const png = await aBlob(c, "image/png");
+  const ok = await guardar(png, "Diploma Club 365 - " + limpio(S.nombre) + ".png");
+  if(ok) pngDescargado = true; return ok;
 }
 $("descargar").addEventListener("click", async () => {
-  if(await descargarDiploma()) toast("Diploma descargado 🎉");
+  if(!S.img){ toast("Primero agrega tu foto en el círculo del diploma"); return; }
+  const c = lienzoFinal(); const png = await aBlob(c, "image/png");
+  const pdf = await pdfDiploma(c);
+  const ok = pdf ? await guardar(pdf, "Diploma Club 365 - " + limpio(S.nombre) + ".pdf", png)
+                 : await guardar(png, "Diploma Club 365 - " + limpio(S.nombre) + ".png");
+  if(ok) toast("Diploma descargado");
   mostrarEscena();
 });
-$("linkedin").addEventListener("click", () => {
+$("linkedin").addEventListener("click", e => {
+  if(!S.img){ e.preventDefault(); toast("Primero agrega tu foto en el círculo del diploma"); return; }
   actualizarLinkedIn();
-  copiar(COMENTARIO).then(ok => toast(ok ? "Link de Feminario copiado: pégalo en el primer comentario" : "En el primer comentario pega: " + FEMINARIO_URL));
-  if(!descargado) descargarDiploma();
+  copiar(COMENTARIO).then(ok => toast(ok ? "Link de Feminario copiado. Pégalo en el primer comentario." : "En el primer comentario pega: " + FEMINARIO_URL));
+  if(!pngDescargado) descargarPNG();
   mostrarEscena();
 });
 $("cerrar-guardar").addEventListener("click", () => $("modal-guardar").hidden = true);
 
 /* ---------- inicio ---------- */
-saludo(false); placeHot(); addEventListener("resize", placeHot);
-listo.then(() => renderDiploma());
+placeHot(); addEventListener("resize", placeHot);
+if(!S.nombre){ textos("sin-link"); }
+else { textos("cerrado"); stage.hidden = false; listo.then(() => renderDiploma()); }
 })();
 </script>
