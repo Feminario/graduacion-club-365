@@ -21,7 +21,7 @@
 *{box-sizing:border-box}
 body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:15px;line-height:1.55;
   padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:20px 56px}
-.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:22px}
+.wrap{max-width:1040px;margin:0 auto;display:flex;flex-direction:column;gap:22px;container-type:inline-size}
 header.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
 header.top img{height:30px;width:auto}
 .tag{font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
@@ -42,10 +42,39 @@ button{font:inherit;cursor:pointer}
 .nombre-form input{flex:1 1 240px;min-width:0;font:inherit;color:var(--fg);background:var(--card);border:1.5px solid var(--line);border-radius:999px;padding:12px 18px}
 .nombre-form .btn{min-width:0}
 
-.lienzo{position:relative;border-radius:6px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(50,50,100,.45);background:var(--lavanda)}
-.lienzo canvas{display:block;width:100%;height:auto}
-.lienzo.entra{animation:entra 1s cubic-bezier(.2,.8,.2,1) both}
-@keyframes entra{from{transform:translateY(30px) scale(.97);opacity:0}to{transform:none;opacity:1}}
+.stage{position:relative;width:100%;--rh:clamp(18px,3.6vw,40px);height:calc(100cqw * 1700 / 2200);transition:height 1.4s cubic-bezier(.65,.05,.3,1)}
+.stage.cerrado{height:calc(var(--rh)*2 + 190px)}
+.papel{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);aspect-ratio:2200/1700;border-radius:4px;overflow:hidden;background:var(--lavanda);box-shadow:0 30px 60px -30px rgba(50,50,100,.45);
+}
+.ventana{position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;transition:top 1.4s cubic-bezier(.65,.05,.3,1),bottom 1.4s cubic-bezier(.65,.05,.3,1)}
+.stage.cerrado .ventana{top:50%;bottom:50%}
+.papel canvas{display:block;width:100%;height:auto}
+.rollo{position:absolute;left:-2.5%;right:-2.5%;height:var(--rh);border-radius:calc(var(--rh)/2);top:calc(50% - var(--rh));z-index:2;
+  background:linear-gradient(180deg,#FFFFFF 0%,#F1EFFB 28%,#D2CFEC 70%,#ABA7D6 100%);box-shadow:0 10px 20px -10px rgba(60,50,110,.55);
+  transition:top 1.4s cubic-bezier(.65,.05,.3,1),opacity .5s ease}
+.rollo.abajo{top:50%;background:linear-gradient(180deg,#E9E7F8 0%,#D2CFEC 40%,#B3AFDB 80%,#9C98CB 100%)}
+.rollo::before,.rollo::after{content:"";position:absolute;top:-14%;bottom:-14%;width:calc(var(--rh)*.75);border-radius:45%;
+  background:linear-gradient(90deg,#3C3F5E,#6E729A 50%,#3C3F5E)}
+.rollo::before{left:calc(var(--rh)*-.45)} .rollo::after{right:calc(var(--rh)*-.45)}
+.cinta{position:absolute;left:50%;top:calc(50% - var(--rh) - 10px);height:calc(var(--rh)*2 + 20px);width:calc(var(--rh)*1.1);transform:translateX(-50%);z-index:3;
+  background:linear-gradient(90deg,#B06FD0,#D7A9EA 50%,#B06FD0);border-radius:4px;transition:opacity .35s,transform .5s}
+.sello{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;width:calc(var(--rh)*2.3);height:calc(var(--rh)*2.3);border-radius:50%;border:0;padding:0;
+  background:radial-gradient(circle at 35% 30%,#E8C3F5,#B572D3 58%,#8E4FB0);color:#fff;font-family:var(--display);font-weight:700;font-size:calc(var(--rh)*1.05);
+  display:grid;place-items:center;box-shadow:0 8px 20px rgba(80,30,110,.35),inset 0 -5px 10px rgba(0,0,0,.18);transition:opacity .35s,transform .5s;cursor:pointer}
+.stage.cerrado .rollo,.stage.cerrado .cinta,.stage.cerrado .sello{animation:flota 2.6s ease-in-out infinite}
+.stage.cerrado .sello{animation-name:flotaSello}
+@keyframes flota{50%{translate:0 -6px}} @keyframes flotaSello{50%{translate:0 -6px}}
+.invita{position:absolute;left:0;right:0;top:calc(50% + var(--rh) + 26px);display:flex;flex-direction:column;align-items:center;gap:10px;z-index:4;transition:opacity .3s}
+.stage.abierto .invita{opacity:0;pointer-events:none}
+.stage.abierto .cinta{opacity:0;transform:translateX(-50%) scaleY(1.6)}
+.stage.abierto .sello{opacity:0;transform:translate(-50%,-50%) scale(1.7) rotate(25deg)}
+.stage.abierto .rollo.arriba{top:calc(var(--rh)*-.5)}
+.stage.listo .ventana{overflow:visible}
+.stage.abierto .rollo.abajo{top:calc(100% - var(--rh)*.5)}
+.stage.listo .rollo{opacity:0}
+.stage.cerrado .hot{visibility:hidden}
+.duo{display:grid;grid-template-columns:1fr 1fr;gap:12px;width:min(640px,100%)}
+.duo .btn{min-width:0;padding:14px 12px;font-size:clamp(13px,3.6vw,16px)}
 .hot{position:absolute;border-radius:50%;border:0;background:transparent;display:grid;place-items:center;cursor:pointer;padding:0}
 .hot span{background:rgba(76,79,104,.9);color:#fff;font-weight:600;font-size:clamp(9px,1.25vw,13px);padding:5px 10px;border-radius:999px;white-space:nowrap;opacity:0;transition:opacity .2s}
 .hot.vacio span,.hot:hover span,.hot:focus-visible span{opacity:1}
@@ -57,7 +86,7 @@ button{font:inherit;cursor:pointer}
 
 #escena-sec{display:flex;flex-direction:column;gap:16px;align-items:center;text-align:center}
 #escena-sec h2{font-size:clamp(24px,4vw,36px)}
-.escena{width:100%;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(90,50,120,.45);background:var(--rosa)}
+.escena{width:100%;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -30px rgba(90,50,120,.45);background:#F4E2FD}
 .escena canvas{display:block;width:100%;height:auto}
 .chip{border:1.5px solid var(--line);background:transparent;color:var(--fg);border-radius:999px;padding:8px 16px;font-size:13px;font-weight:600}
 .chip[aria-pressed="true"]{background:var(--lila);border-color:var(--lila);color:#fff}
@@ -75,7 +104,7 @@ input[type=range]{width:100%;accent-color:var(--lila)}
   background:#474A63;color:#fff;padding:10px 18px;border-radius:18px;font-weight:600;font-size:14px;transition:.3s;z-index:60;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
 #confeti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
-@media (prefers-reduced-motion:reduce){.lienzo.entra{animation:none}}
+@media (prefers-reduced-motion:reduce){.stage,.ventana,.papel,.rollo,.cinta,.sello{transition:none!important;animation:none!important}}
 </style>
 
 <canvas id="confeti" aria-hidden="true"></canvas>
@@ -86,20 +115,26 @@ input[type=range]{width:100%;accent-color:var(--lila)}
   </header>
 
   <section class="saludo">
-    <h1 id="saludo">Tu diploma del <em>Club 365</em></h1>
-    <p id="saludo-p">Agrega tu foto en el círculo y compártelo en LinkedIn.</p>
+    <h1 id="saludo">Llegó tu diploma del <em>Club 365</em></h1>
+    <p id="saludo-p">Toca el pergamino para abrirlo.</p>
     <form class="nombre-form" id="nombre-form" hidden>
       <input type="text" id="nombre-input" autocomplete="name" placeholder="Escribe tu nombre y apellido" maxlength="60" aria-label="Tu nombre para el diploma">
-      <button class="btn" type="submit">Ver mi diploma</button>
     </form>
   </section>
 
-  <div class="lienzo" id="lienzo">
-    <canvas id="diploma" width="2200" height="1700" aria-label="Tu diploma del Club 365"></canvas>
-    <button class="hot vacio" id="hot-foto" aria-label="Agregar tu foto"><span>＋ Tu foto</span></button>
+  <div class="stage cerrado" id="stage">
+    <div class="ventana"><div class="papel" id="papel">
+      <canvas id="diploma" width="2200" height="1700" aria-label="Tu diploma del Club 365"></canvas>
+      <button class="hot vacio" id="hot-foto" aria-label="Agregar tu foto"><span>＋ Tu foto</span></button>
+    </div></div>
+    <div class="rollo arriba"></div>
+    <div class="rollo abajo"></div>
+    <div class="cinta"></div>
+    <button class="sello" id="sello" aria-label="Abrir mi diploma">F</button>
+    <div class="invita"><button class="btn" id="abrir">Abrir mi diploma</button></div>
   </div>
 
-  <section class="acciones">
+  <section class="acciones" id="acciones" hidden>
     <div id="sin-foto" class="acciones">
       <button class="btn" id="agregar">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg>
@@ -108,7 +143,7 @@ input[type=range]{width:100%;accent-color:var(--lila)}
       <p class="nota">Tu foto va en el círculo del diploma. Después la acomodas como quieras.</p>
     </div>
     <div id="con-foto" class="acciones" hidden>
-      <div class="fila">
+      <div class="duo">
         <button class="btn" id="descargar">
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>
           Descargar diploma
@@ -126,11 +161,6 @@ input[type=range]{width:100%;accent-color:var(--lila)}
   <section id="escena-sec" hidden>
     <h2>¡Felicitaciones, graduada! 🎓</h2>
     <div class="escena"><canvas id="escena" width="1600" height="1000" aria-label="Tu foto de graduación con toga y birrete"></canvas></div>
-    <div class="fila">
-      <button class="chip" id="t-birrete" aria-pressed="true">🎓 Birrete</button>
-      <button class="chip" id="t-toga" aria-pressed="true">Toga</button>
-      <button class="btn ghost" id="guardar-escena">Guardar esta foto</button>
-    </div>
   </section>
 </div>
 
@@ -161,23 +191,14 @@ input[type=range]{width:100%;accent-color:var(--lila)}
 
 <script>
 (() => {
-const LOGO_SRC = "__LOGO__", SPARK_SRC = "__SPARK__", WM_SRC = "__WM__";
+const LOGO_SRC = "__LOGO__", SPARK_SRC = "__SPARK__", WM_SRC = "__WM__", FUND_SRC = "__FUND__";
 const FEMINARIO_URL = "https://www.feminario.co/accede-a-membresia-feminario";
 const COMENTARIO = "Conoce Feminario aquí 👉 " + FEMINARIO_URL;
-const FRASES = [
-  "No se trata solo de dinero. Se trata de poder decidir.",
-  "Una economía que nos excluye es una economía incompleta.",
-  "Cuando una mujer decide sobre su dinero, decide sobre su vida.",
-  "Nuestra autonomía económica no es un lujo. Es un derecho.",
-  "Hablar de dinero también es un acto de libertad.",
-  "Ninguna mujer debería pedir permiso para decidir su futuro.",
-  "El dinero no es el fin. Es el camino para elegir con libertad.",
-  "Lo que no se nombra no se transforma. Por eso hablamos de dinero."
-];
+const FRASE = "Porque una economía que nos excluye, es una economía incompleta.";
 const W = 2200, H = 1700;
-const PH = {cx:1100, cy:1398, r:150};      // círculo de la foto: entre las dos firmas
+const PH = {cx:1100, cy:508, r:112};       // círculo de la foto: debajo de CERTIFICA A, encima del nombre
 const SW = 1600, SH = 1000;                // escena de graduación
-const SP = {cx:500, cy:612, r:205};        // foto en la escena
+const SP = {cx:410, cy:600, r:190};        // foto en la escena
 const $ = id => document.getElementById(id);
 const dpr = () => Math.min(2, window.devicePixelRatio || 1);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -198,14 +219,13 @@ function titulo(s){
 function hashStr(s){ let x=0; for(const ch of s) x = (x*31 + ch.codePointAt(0))>>>0; return x; }
 
 const S = { nombre:nombreDelLink(), img:null, z:1, ox:0, oy:0, birrete:true, toga:true, capT0:-1, togaT0:-1, escena:false };
-const frase = () => FRASES[hashStr(S.nombre||"Feminario") % FRASES.length];
 
 /* ---------- recursos ---------- */
 const loadImg = src => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.onerror = () => r(null); i.src = src; });
-let LOGO, SPARK, WM;
+let LOGO, SPARK, WM, FUND;
 const listo = (async () => {
   try{ await Promise.all(["700 100px MuseoModerno","600 100px MuseoModerno","400 40px Montserrat","500 40px Montserrat","600 40px Montserrat"].map(f => document.fonts.load(f))); }catch(e){}
-  [LOGO, SPARK, WM] = await Promise.all([loadImg(LOGO_SRC), loadImg(SPARK_SRC), loadImg(WM_SRC)]);
+  [LOGO, SPARK, WM, FUND] = await Promise.all([loadImg(LOGO_SRC), loadImg(SPARK_SRC), loadImg(WM_SRC), loadImg(FUND_SRC)]);
 })();
 
 /* ---------- utilidades ---------- */
@@ -242,34 +262,34 @@ function clampOff(img, z, ox, oy){
 function drawDiploma(ctx){
   ctx.save();
   ctx.fillStyle = "#E8E9F6"; ctx.fillRect(0,0,W,H);
-  if(WM){ ctx.globalAlpha = 0.11; ctx.drawImage(WM, 662, 410, 881, 881); ctx.globalAlpha = 1; }
+  if(WM){ ctx.globalAlpha = 0.11; ctx.drawImage(WM, 662, 500, 881, 881); ctx.globalAlpha = 1; }
   ctx.strokeStyle = "#4C4F68"; ctx.lineWidth = 4.5; ctx.strokeRect(60,60,W-120,H-120);
   ctx.strokeStyle = "#C2CBFF"; ctx.lineWidth = 2; ctx.strokeRect(84,84,W-168,H-168);
-  if(LOGO) ctx.drawImage(LOGO, 904, 154.4, 393, 118.3);
+  if(LOGO) ctx.drawImage(LOGO, 904, 128, 393, 118.3);
 
   ctx.textBaseline = "alphabetic"; ctx.fillStyle = "#4C4F68";
-  ctx.font = "500 51px Montserrat"; spaced(ctx, "CERTIFICA A", W/2, 395, 18.5);
+  ctx.font = "500 51px Montserrat"; spaced(ctx, "CERTIFICA A", W/2, 348, 18.5);
 
   const nombre = S.nombre || "Tu nombre";
   ctx.font = "700 100px MuseoModerno";
   const w100 = ctx.measureText(nombre).width;
   const size = Math.min(129.1, 1606/w100*100);
   ctx.font = `700 ${size}px MuseoModerno`; ctx.textAlign = "center";
-  ctx.fillText(nombre, W/2, 541 + 0.4235*size);
+  ctx.fillText(nombre, W/2, 706 + 0.4235*size);
 
   ctx.strokeStyle = "#7E84AE"; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(708,659); ctx.lineTo(1020,659); ctx.moveTo(1179,659); ctx.lineTo(1491,659); ctx.stroke();
-  if(SPARK) ctx.drawImage(SPARK, 1086, 637, 26, 42);
+  ctx.beginPath(); ctx.moveTo(708,824); ctx.lineTo(1020,824); ctx.moveTo(1179,824); ctx.lineTo(1491,824); ctx.stroke();
+  if(SPARK) ctx.drawImage(SPARK, 1086, 802, 26, 42);
 
-  ctx.font = "600 46.5px Montserrat"; ctx.fillStyle = "#4C4F68"; spaced(ctx, "EL 20 DE DICIEMBRE DE 2026", W/2, 749, 10.45);
+  ctx.font = "600 46.5px Montserrat"; ctx.fillStyle = "#4C4F68"; spaced(ctx, "EL 20 DE DICIEMBRE DE 2026", W/2, 914, 10.45);
 
   ctx.textAlign = "center";
   ctx.font = "600 60px MuseoModerno"; ctx.fillStyle = "#CEA2DD";
-  ctx.fillText("Construyó su autonomía económica", W/2, 898);
+  ctx.fillText("Construyó su autonomía económica", W/2, 1063);
 
   ctx.font = "400 38px Montserrat"; ctx.fillStyle = "#3A3550";
-  const lines = wrap(ctx, frase(), 1600);
-  const y0 = lines.length === 1 ? 1063 : 1033;
+  const lines = wrap(ctx, FRASE, 1600);
+  const y0 = lines.length === 1 ? 1210 : 1180;
   lines.forEach((ln,i)=>ctx.fillText(ln, W/2, y0 + i*61));
 
   ctx.strokeStyle = "#7E84AE"; ctx.lineWidth = 2;
@@ -375,13 +395,9 @@ function drawScroll(ctx, x, y, rot, s){
   ctx.beginPath(); ctx.moveTo(-8,-4); ctx.lineTo(-30,40); ctx.moveTo(-8,-4); ctx.lineTo(12,42); ctx.stroke();
   ctx.restore();
 }
-let diplomaThumb = null;
 function drawEscena(ctx, now, estatico){
   ctx.save();
-  ctx.fillStyle = "#F5E3FB"; ctx.fillRect(0,0,SW,SH);
-  const halo = ctx.createRadialGradient(SW/2, SH*0.62, 60, SW/2, SH*0.62, SW*0.6);
-  halo.addColorStop(0,"rgba(255,255,255,.55)"); halo.addColorStop(1,"rgba(255,255,255,0)");
-  ctx.fillStyle = halo; ctx.fillRect(0,0,SW,SH);
+  ctx.fillStyle = "#F4E2FD"; ctx.fillRect(0,0,SW,SH);
   drawBunting(ctx, estatico ? 0 : now);
 
   // título con contorno
@@ -390,15 +406,8 @@ function drawEscena(ctx, now, estatico){
   ctx.strokeStyle = "#474A63"; ctx.lineWidth = 12; ctx.strokeText("Graduación Club 365", SW/2, 290);
   ctx.fillStyle = "#BBC0F7"; ctx.fillText("Graduación Club 365", SW/2, 290);
 
-  // diploma al lado
-  if(diplomaThumb){
-    ctx.save(); ctx.translate(1130, 640); ctx.rotate(3.5*Math.PI/180);
-    ctx.shadowColor = "rgba(70,40,100,.28)"; ctx.shadowBlur = 40; ctx.shadowOffsetY = 18;
-    ctx.fillStyle = "#fff"; ctx.fillRect(-318, -246, 636, 492);
-    ctx.shadowColor = "transparent";
-    ctx.drawImage(diplomaThumb, -306, -236, 612, 472);
-    ctx.restore();
-  }
+  // Andrea y Tina celebrando (recorte de la invitación del evento)
+  if(FUND){ const fw = 930, fh = fw*FUND.naturalHeight/FUND.naturalWidth; ctx.drawImage(FUND, SW - fw - 30, SH - fh, fw, fh); }
 
   // foto con toga y birrete
   const {cx,cy,r} = SP;
@@ -424,7 +433,7 @@ function drawEscena(ctx, now, estatico){
 /* ---------- render ---------- */
 const dc = $("diploma"), dctx = dc.getContext("2d");
 const ec = $("escena"), ectx = ec.getContext("2d");
-function renderDiploma(){ drawDiploma(dctx); diplomaThumb = null; }
+function renderDiploma(){ drawDiploma(dctx); }
 let escenaAnim = false;
 function loopEscena(){
   const now = performance.now();
@@ -436,11 +445,6 @@ function placeHot(){
   const hot = $("hot-foto"), k = 1.12;
   hot.style.left = ((PH.cx-PH.r*k)/W*100)+"%"; hot.style.top = ((PH.cy-PH.r*k)/H*100)+"%";
   hot.style.width = (2*PH.r*k/W*100)+"%"; hot.style.height = (2*PH.r*k/H*100)+"%";
-}
-function thumb(){
-  const c = document.createElement("canvas"); c.width = W; c.height = H; drawDiploma(c.getContext("2d"));
-  const t = document.createElement("canvas"); t.width = 1224; t.height = 944;
-  t.getContext("2d").drawImage(c, 0, 0, t.width, t.height); return t;
 }
 
 /* ---------- confeti ---------- */
@@ -478,7 +482,8 @@ function caption(){
 
 Durante este año construí mi autonomía económica: aprendí a organizar mi dinero, a invertir y a decidir con criterio propio, rodeada de mujeres que también se atrevieron a hablar de plata.
 
-“${frase()}”
+No se trata solo de dinero.
+Se trata de poder decidir.
 
 Me llevo:
 📚 Herramientas reales para manejar e invertir mi dinero
@@ -491,39 +496,53 @@ Gracias @Feminario por este año. Si tú también quieres empezar, te dejo el li
 }
 function actualizarLinkedIn(){ $("linkedin").href = "https://www.linkedin.com/feed/?shareActive=true&text=" + encodeURIComponent(caption()); }
 
-/* ---------- arranque / nombre ---------- */
-function saludo(){
-  const h = $("saludo"); h.textContent = "";
-  if(S.nombre){
-    h.append(document.createTextNode(S.nombre.split(/\s+/)[0] + ", este es tu diploma del "));
-    const em = document.createElement("em"); em.textContent = "Club 365"; h.append(em);
-    $("nombre-form").hidden = true; $("saludo-p").hidden = false;
+/* ---------- arranque / pergamino ---------- */
+const stage = $("stage");
+function saludo(abierto){
+  const h = $("saludo"), p = $("saludo-p"); h.textContent = "";
+  const first = S.nombre ? S.nombre.split(/\s+/)[0] : "";
+  const em = document.createElement("em"); em.textContent = "Club 365";
+  if(!abierto){
+    h.append(document.createTextNode(first ? first + ", llegó tu diploma del " : "Llegó tu diploma del ")); h.append(em);
+    p.textContent = S.nombre ? "Toca el pergamino para abrirlo." : "Escribe tu nombre y abre tu pergamino.";
+    $("nombre-form").hidden = !!S.nombre;
   } else {
-    h.append(document.createTextNode("Tu diploma del ")); const em = document.createElement("em"); em.textContent = "Club 365"; h.append(em);
-    $("nombre-form").hidden = false; $("saludo-p").hidden = true;
+    h.append(document.createTextNode(first + ", este es tu diploma del ")); h.append(em);
+    p.textContent = S.img ? "Descárgalo y compártelo en LinkedIn." : "Toca el círculo para agregar tu foto.";
+    $("nombre-form").hidden = true;
   }
 }
-$("nombre-form").addEventListener("submit", e => {
-  e.preventDefault();
-  const v = $("nombre-input").value.trim().replace(/\s+/g," ");
-  if(v.length < 3){ $("nombre-input").focus(); toast("Escribe tu nombre para el diploma"); return; }
-  S.nombre = titulo(v); saludo(); renderDiploma(); actualizarLinkedIn();
-  confetiEn(dc, .5, .4, 120);
-});
+let abriendo = false;
+async function abrir(){
+  if(abriendo) return;
+  if(!S.nombre){
+    const v = $("nombre-input").value.trim().replace(/\s+/g," ");
+    if(v.length < 3){ $("nombre-input").focus(); toast("Escribe tu nombre para el diploma"); return; }
+    S.nombre = titulo(v);
+  }
+  abriendo = true;
+  await listo; renderDiploma(); actualizarLinkedIn();
+  stage.classList.remove("cerrado"); stage.classList.add("abierto");
+  saludo(true);
+  setTimeout(() => confetiEn(dc, .5, .5, 160), reduce ? 0 : 900);
+  setTimeout(() => { stage.classList.add("listo"); $("acciones").hidden = false; $("hot-foto").focus({preventScroll:true}); }, reduce ? 0 : 1500);
+}
+$("abrir").addEventListener("click", abrir);
+$("sello").addEventListener("click", abrir);
+$("nombre-form").addEventListener("submit", e => { e.preventDefault(); abrir(); });
 
 /* ---------- foto y recorte ---------- */
 const visor = $("visor"), vc = $("visor-c"), vctx = vc.getContext("2d");
 let T = null;
 function pedirFoto(){
-  if(!S.nombre){ $("nombre-input").focus(); toast("Primero escribe tu nombre"); return; }
   $("archivo").value = ""; $("archivo").click();
 }
 $("agregar").addEventListener("click", pedirFoto);
 $("hot-foto").addEventListener("click", () => S.img ? abrirRecorte(true) : pedirFoto());
 $("reacomodar").addEventListener("click", () => S.img ? abrirRecorte(true) : pedirFoto());
 $("archivo").addEventListener("change", e => { const f = e.target.files && e.target.files[0]; if(f) leerArchivo(f); });
-$("lienzo").addEventListener("dragover", e => e.preventDefault());
-$("lienzo").addEventListener("drop", e => { e.preventDefault(); const f = e.dataTransfer.files && e.dataTransfer.files[0]; if(f) leerArchivo(f); });
+$("papel").addEventListener("dragover", e => e.preventDefault());
+$("papel").addEventListener("drop", e => { e.preventDefault(); const f = e.dataTransfer.files && e.dataTransfer.files[0]; if(f) leerArchivo(f); });
 function leerArchivo(f){
   if(!/^image\//.test(f.type)){ toast("Ese archivo no es una imagen"); return; }
   const img = new Image();
@@ -560,9 +579,9 @@ $("usar").addEventListener("click", () => {
   $("modal-recorte").hidden = true;
   $("hot-foto").classList.remove("vacio"); $("hot-foto").querySelector("span").textContent = "Acomodar";
   $("sin-foto").hidden = true; $("con-foto").hidden = false;
-  renderDiploma();
+  renderDiploma(); saludo(true);
   confetiEn(dc, PH.cx/W, PH.cy/H, 90);
-  if(S.escena){ diplomaThumb = thumb(); celebrar(); }
+  if(S.escena) celebrar();
 });
 document.addEventListener("keydown", e => { if(e.key==="Escape"){ $("modal-recorte").hidden = true; $("modal-guardar").hidden = true; } });
 
@@ -576,25 +595,13 @@ function celebrar(){
 }
 function mostrarEscena(){
   if(S.escena) return;
-  S.escena = true; diplomaThumb = thumb();
+  S.escena = true;
   $("escena-sec").hidden = false;
   setTimeout(() => {
     $("escena-sec").scrollIntoView({behavior: reduce ? "auto" : "smooth", block:"center"});
     setTimeout(celebrar, reduce ? 0 : 450);
   }, 60);
 }
-function toggle(btn, key){
-  btn.addEventListener("click", () => {
-    S[key] = !S[key]; btn.setAttribute("aria-pressed", S[key]);
-    const now = performance.now();
-    if(key==="birrete") S.capT0 = S[key] ? now : -1;
-    if(key==="toga") S.togaT0 = S[key] ? now : -1;
-    startEscena();
-    if(S[key]) setTimeout(() => confetiEn(ec, SP.cx/SW, SP.cy/SH, 120), 700);
-  });
-}
-toggle($("t-birrete"), "birrete"); toggle($("t-toga"), "toga");
-
 /* ---------- descargar ---------- */
 function exportar(draw, w, h){ return new Promise(res => { const c = document.createElement("canvas"); c.width = w; c.height = h; draw(c.getContext("2d")); c.toBlob(b => res(b), "image/png"); }); }
 const limpio = s => (s||"Feminario").replace(/[\\/:*?"<>|]/g,"");
@@ -624,18 +631,10 @@ $("linkedin").addEventListener("click", () => {
   if(!descargado) descargarDiploma();
   mostrarEscena();
 });
-$("guardar-escena").addEventListener("click", async () => {
-  const blob = await exportar(ctx => drawEscena(ctx, 0, true), SW, SH);
-  if(await guardar(blob, "Graduada Club 365 - " + limpio(S.nombre) + ".png")) toast("Foto guardada");
-});
 $("cerrar-guardar").addEventListener("click", () => $("modal-guardar").hidden = true);
 
 /* ---------- inicio ---------- */
-saludo(); placeHot(); addEventListener("resize", placeHot);
-listo.then(() => {
-  renderDiploma(); actualizarLinkedIn();
-  $("lienzo").classList.add("entra");
-  if(S.nombre) setTimeout(() => confetiEn(dc, .5, .35, 140), 500);
-});
+saludo(false); placeHot(); addEventListener("resize", placeHot);
+listo.then(() => renderDiploma());
 })();
 </script>
