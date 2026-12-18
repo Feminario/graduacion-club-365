@@ -20,3 +20,6 @@ No se guarda ningún dato: la foto nunca sale del navegador de la graduada.
 
 **Mensajes personales**
 Cada graduada ve, debajo de la escena final, el mensaje que Feminario escribió para ella. Los mensajes están cifrados (AES-GCM) en `assets/mensajes.json`: la llave de cada uno viaja solo en su link personal (`#d-<nombre>-<llave>`), así que nadie puede leer los mensajes de las demás desde el código. Las llaves no están en este repo.
+
+**Fotos guardadas**
+Al confirmar su foto, la página la sube a un Worker de Cloudflare (`graduacion-fotos`, almacenamiento KV). Se guarda con una huella derivada de la llave del link personal, así que solo quien tiene su link puede leerla o cambiarla, y la ve desde cualquier dispositivo. El panel de seguimiento (`graduacion-panel`) está protegido con contraseña y no se publica en este repo.

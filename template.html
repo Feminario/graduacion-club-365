@@ -181,6 +181,7 @@ input[type=range]{width:100%;accent-color:var(--lila-f)}
 <script>
 (() => {
 const LOGO_SRC = "__LOGO__", SPARK_SRC = "__SPARK__", WM_SRC = "__WM__", FUND_SRC = "__FUND__";
+const API = "https://graduacion-fotos.bold-shadow-6e9b.workers.dev";
 const FEMINARIO_URL = "https://www.feminario.co/accede-a-membresia-feminario";
 const COMENTARIO = "Conoce Feminario aquí 👉 " + FEMINARIO_URL;
 const FRASE = "Porque una economía que nos excluye, es una economía incompleta.";
@@ -487,13 +488,53 @@ function textos(fase){
 let abriendo = false;
 async function abrir(){
   if(abriendo) return; abriendo = true;
-  await listo; renderDiploma(); actualizarLinkedIn();
+  await listo; evento("abrio"); if(S.img) fotoAplicada(); renderDiploma(); actualizarLinkedIn();
   stage.classList.remove("cerrado"); stage.classList.add("abierto");
   textos("abierto");
   setTimeout(() => confetiEn(dc, .5, .45, 160), reduce ? 0 : 1300);
   setTimeout(() => { stage.classList.add("listo"); $("acciones").hidden = false; }, reduce ? 0 : 1850);
 }
 stage.addEventListener("click", e => { if(stage.classList.contains("cerrado")) abrir(); });
+
+/* ---------- foto guardada en línea ---------- */
+async function fotoId(){
+  const h = await crypto.subtle.digest("SHA-256", new TextEncoder().encode("foto:" + LLAVE));
+  return [...new Uint8Array(h)].map(b => b.toString(16).padStart(2,"0")).join("").slice(0,32);
+}
+const sincroOk = () => !!(LLAVE && window.crypto && crypto.subtle);
+function fotoAplicada(){
+  $("hot-foto").classList.remove("vacio"); $("hot-foto").setAttribute("aria-label","Acomodar tu foto"); $("hot-foto").querySelector("span").textContent = "Acomodar foto";
+  $("descargar").disabled = false; $("linkedin").removeAttribute("aria-disabled");
+}
+async function cargarFoto(){
+  if(!sincroOk()) return;
+  try{
+    const id = await fotoId();
+    const r = await fetch(API + "/foto/" + id + "/meta"); if(!r.ok) return;
+    const m = await r.json(); if(!m.tieneFoto) return;
+    const ri = await fetch(API + "/foto/" + id + "/img"); if(!ri.ok) return;
+    const blob = await ri.blob(); const img = new Image();
+    await new Promise((ok, mal) => { img.onload = ok; img.onerror = mal; img.src = URL.createObjectURL(blob); });
+    Object.assign(S, {img, z:+m.z || 1, ox:+m.ox || 0, oy:+m.oy || 0});
+    if(stage.classList.contains("abierto")){ fotoAplicada(); renderDiploma(); textos("abierto"); }
+  }catch(e){}
+}
+async function subirFoto(){
+  if(!sincroOk()) return;
+  try{
+    const img = S.img, k = Math.min(1, 1400 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas"); c.width = Math.round(img.naturalWidth*k); c.height = Math.round(img.naturalHeight*k);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    const blob = await aBlob(c, "image/jpeg", 0.86);
+    const fd = new FormData(); fd.append("img", blob, "foto.jpg"); fd.append("ajuste", JSON.stringify({z:S.z, ox:S.ox, oy:S.oy, nombre:S.nombre}));
+    const r = await fetch(API + "/foto/" + await fotoId(), {method:"POST", headers:{"x-clave":LLAVE}, body:fd});
+    if(!r.ok) throw new Error("subida");
+  }catch(e){ toast("No pudimos guardar tu foto en línea. Tu diploma sí queda listo para descargar."); }
+}
+async function evento(tipo){
+  if(!sincroOk()) return;
+  try{ fetch(API + "/foto/" + await fotoId() + "/evento", {method:"POST", keepalive:true, headers:{"x-clave":LLAVE,"content-type":"application/json"}, body:JSON.stringify({tipo, nombre:S.nombre})}); }catch(e){}
+}
 
 /* ---------- foto y recorte ---------- */
 const visor = $("visor"), vc = $("visor-c"), vctx = vc.getContext("2d");
@@ -537,9 +578,8 @@ $("cancelar").addEventListener("click", () => { $("modal-recorte").hidden = true
 $("usar").addEventListener("click", () => {
   Object.assign(S, {img:T.img, z:T.z, ox:T.ox, oy:T.oy}); T = null;
   $("modal-recorte").hidden = true;
-  $("hot-foto").classList.remove("vacio"); $("hot-foto").setAttribute("aria-label","Acomodar tu foto"); $("hot-foto").querySelector("span").textContent = "Acomodar foto";
-  $("descargar").disabled = false; $("linkedin").removeAttribute("aria-disabled");
-  renderDiploma(); textos("abierto");
+  fotoAplicada();
+  renderDiploma(); textos("abierto"); subirFoto();
   confetiEn(dc, PH.cx/W, PH.cy/H, 90);
   if(S.escena) celebrar();
 });
@@ -588,6 +628,7 @@ async function descargarPNG(){
 }
 $("descargar").addEventListener("click", async () => {
   if(!S.img){ toast("Primero agrega tu foto en el círculo del diploma"); return; }
+  evento("descargo");
   const c = lienzoFinal(); const png = await aBlob(c, "image/png");
   const pdf = await pdfDiploma(c);
   const ok = pdf ? await guardar(pdf, "Diploma Club 365 - " + limpio(S.nombre) + ".pdf", png)
@@ -597,7 +638,7 @@ $("descargar").addEventListener("click", async () => {
 });
 $("linkedin").addEventListener("click", e => {
   if(!S.img){ e.preventDefault(); toast("Primero agrega tu foto en el círculo del diploma"); return; }
-  actualizarLinkedIn();
+  actualizarLinkedIn(); evento("linkedin");
   copiar(COMENTARIO).then(ok => toast(ok ? "Link de Feminario copiado. Pégalo en el primer comentario." : "En el primer comentario pega: " + FEMINARIO_URL));
   if(!pngDescargado) descargarPNG();
   mostrarEscena();
@@ -608,7 +649,7 @@ $("cerrar-guardar").addEventListener("click", () => $("modal-guardar").hidden = 
 placeHot(); addEventListener("resize", placeHot);
 if(!S.nombre){ textos("sin-link"); }
 else {
-  textos("cerrado"); stage.hidden = false; listo.then(() => renderDiploma());
+  textos("cerrado"); stage.hidden = false; listo.then(() => renderDiploma()); cargarFoto();
   mensajePersonal().then(m => { if(m){ $("mensaje-txt").textContent = m; $("mensaje").hidden = false; } });
 }
 })();
