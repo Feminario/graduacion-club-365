@@ -22,7 +22,7 @@ body{min-height:100%;color:var(--tinta);font-family:var(--body);font-size:15px;l
 .hero{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;width:100%}
 .eyebrow{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--suave);font-weight:600}
 h1,h2{font-family:var(--display);font-weight:600;color:var(--pizarra);text-wrap:balance;margin:0;line-height:1.08;letter-spacing:-.01em}
-h1{font-size:clamp(32px,5.4vw,52px)}
+h1{font-size:clamp(28px,4.4vw,42px)}
 h2{font-size:clamp(26px,4vw,38px)}
 .hero p{margin:4px 0 0;color:var(--suave);font-size:15px;max-width:46ch}
 .estrella{position:absolute;pointer-events:none;width:clamp(26px,4vw,44px);height:auto}
@@ -30,30 +30,30 @@ h2{font-size:clamp(26px,4vw,38px)}
 .e2{left:5%;bottom:-8px;width:clamp(20px,3vw,32px)}
 
 /* ---------- pergamino ---------- */
-.stage{position:relative;width:100%;--rh:clamp(18px,3.2vw,34px);height:calc(100cqw * 1700 / 2200);transition:height 1.4s cubic-bezier(.65,.05,.3,1)}
-.stage.cerrado{height:calc(var(--rh)*2 + 150px);cursor:pointer}
-.ventana{position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;transition:top 1.4s cubic-bezier(.65,.05,.3,1),bottom 1.4s cubic-bezier(.65,.05,.3,1)}
+.stage{position:relative;width:100%;--rh:clamp(20px,3.4vw,36px);height:calc(100cqw * 1700 / 2200);transition:height 1.3s cubic-bezier(.65,.05,.3,1) .45s}
+.stage.cerrado{height:calc(var(--rh)*2 + 120px);cursor:pointer;transition:none}
+.ventana{position:absolute;left:0;right:0;top:0;bottom:0;overflow:hidden;transition:top 1.3s cubic-bezier(.65,.05,.3,1) .45s,bottom 1.3s cubic-bezier(.65,.05,.3,1) .45s}
 .stage.cerrado .ventana{top:50%;bottom:50%}
 .stage.listo .ventana{overflow:visible}
 .papel{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);aspect-ratio:2200/1700;background:var(--papel);border-radius:6px;
   box-shadow:0 0 0 clamp(5px,1vw,10px) var(--blanco),0 28px 50px -26px rgba(80,70,130,.38)}
 .papel canvas{display:block;width:100%;height:auto;border-radius:6px}
 .rollo{position:absolute;left:-1.5%;right:-1.5%;height:var(--rh);top:calc(50% - var(--rh));z-index:2;border-radius:calc(var(--rh)/2);
-  background:linear-gradient(180deg,#FBFBFE 0%,#EEEFF9 45%,#D9DCF2 100%);border:1px solid #CDD1EE;box-shadow:0 6px 14px -8px rgba(70,60,120,.35);
-  transition:top 1.4s cubic-bezier(.65,.05,.3,1),opacity .4s ease}
-.rollo.abajo{top:50%;background:linear-gradient(180deg,#EEEFF9 0%,#DEE0F4 55%,#CCD0EE 100%)}
-.rollo::before,.rollo::after{content:"";position:absolute;top:-10%;bottom:-10%;width:calc(var(--rh)*.42);border-radius:calc(var(--rh)*.2);background:var(--pizarra)}
-.rollo::before{left:calc(var(--rh)*-.3)} .rollo::after{right:calc(var(--rh)*-.3)}
-.cinta{position:absolute;left:50%;top:calc(50% - var(--rh) - 6px);height:calc(var(--rh)*2 + 12px);width:calc(var(--rh)*.8);transform:translateX(-50%);z-index:3;background:var(--lila);transition:opacity .3s}
-.sello{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;width:calc(var(--rh)*2.4);height:calc(var(--rh)*2.4);border-radius:50%;border:0;padding:0;cursor:pointer;
-  background:var(--lila-f);display:grid;place-items:center;box-shadow:0 6px 16px -4px rgba(110,60,140,.45);transition:opacity .35s,transform .5s}
-.sello img{width:52%;height:auto;filter:brightness(0) invert(1)}
-.sello::after{content:"";position:absolute;inset:-6px;border-radius:50%;border:2px solid var(--lila);animation:latido 2s ease-out infinite}
-@keyframes latido{from{transform:scale(.92);opacity:1}to{transform:scale(1.35);opacity:0}}
-.pista{position:absolute;left:0;right:0;top:calc(50% + var(--rh) + 22px);text-align:center;font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--suave);font-weight:600;transition:opacity .3s}
+  background:linear-gradient(180deg,#FFFFFF 0%,#F4F4FB 35%,#E1E2F3 75%,#CDCFEA 100%);box-shadow:0 8px 14px -10px rgba(70,60,120,.45);
+  transition:left .5s ease,right .5s ease,top 1.3s cubic-bezier(.65,.05,.3,1) .45s,opacity .4s ease}
+.rollo.abajo{top:50%;background:linear-gradient(180deg,#F1F1FA 0%,#E3E4F4 45%,#D2D4EE 85%,#C3C5E6 100%)}
+.rollo::before,.rollo::after{content:"";position:absolute;top:0;bottom:0;width:calc(var(--rh)*.62);border-radius:50%;
+  background:radial-gradient(ellipse at center,#B9BBE3 0 16%,#F5F5FC 17% 30%,#D4D6EF 31% 44%,#FAFAFE 45% 60%,#DCDEF2 61% 100%);box-shadow:inset 0 0 0 1px #CBCDEA}
+.rollo::before{left:calc(var(--rh)*-.31)} .rollo::after{right:calc(var(--rh)*-.31)}
+.stage.cerrado .rollo{left:24%;right:24%}
+@media (max-width:600px){.stage.cerrado .rollo{left:9%;right:9%}}
+.cinta{position:absolute;left:50%;top:calc(50% - var(--rh) - 3px);height:calc(var(--rh)*2 + 6px);width:calc(var(--rh)*.42);transform:translateX(-50%);z-index:3;background:#8C93D6;border-radius:2px;transition:opacity .3s}
+.sello{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:4;width:calc(var(--rh)*1.55);height:calc(var(--rh)*1.55);border-radius:50%;border:0;padding:0;cursor:pointer;
+  background:#B987CF;display:grid;place-items:center;box-shadow:0 3px 8px -2px rgba(90,50,120,.45);transition:opacity .3s,transform .4s}
+.sello img{width:54%;height:auto;filter:brightness(0) invert(1)}
+.pista{position:absolute;left:0;right:0;top:calc(50% + var(--rh) + 20px);text-align:center;font-size:14px;color:var(--suave);transition:opacity .3s}
 .stage.abierto .pista,.stage.abierto .cinta{opacity:0}
-.stage.abierto .sello{opacity:0;transform:translate(-50%,-50%) scale(1.5)}
-.stage.abierto .sello::after{animation:none}
+.stage.abierto .sello{opacity:0;transform:translate(-50%,-50%) scale(.6)}
 .stage.abierto .rollo.arriba{top:calc(var(--rh)*-.5)}
 .stage.abierto .rollo.abajo{top:calc(100% - var(--rh)*.5)}
 .stage.listo .rollo{opacity:0}
@@ -62,8 +62,7 @@ h2{font-size:clamp(26px,4vw,38px)}
 
 /* zona de la foto en el diploma */
 .hot{position:absolute;border-radius:50%;border:0;background:transparent;padding:0;cursor:pointer;display:grid;place-items:center}
-.hot.vacio::before{content:"";position:absolute;inset:6%;border-radius:50%;border:2px solid var(--lila-f);animation:latido 2s ease-out infinite}
-.hot span{position:relative;background:var(--pizarra);color:#fff;font-family:var(--body);font-weight:600;font-size:clamp(9px,1.2vw,12px);padding:4px 10px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .2s}
+.hot span{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:var(--pizarra);color:#fff;font-family:var(--body);font-weight:600;font-size:clamp(9px,1.2vw,12px);padding:4px 10px;border-radius:6px;white-space:nowrap;opacity:0;transition:opacity .2s}
 .hot.vacio span,.hot:hover span,.hot:focus-visible span{opacity:1}
 
 /* acciones */
@@ -98,7 +97,7 @@ input[type=range]{width:100%;accent-color:var(--lila-f)}
   background:var(--pizarra);color:#fff;padding:10px 18px;border-radius:12px;font-weight:600;font-size:14px;transition:.3s;z-index:60;pointer-events:none}
 .toast.on{opacity:1;transform:translateX(-50%)}
 #confeti{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:40}
-@media (prefers-reduced-motion:reduce){.stage,.ventana,.rollo,.cinta,.sello{transition:none!important}.sello::after,.hot.vacio::before{animation:none}}
+@media (prefers-reduced-motion:reduce){.stage,.ventana,.rollo,.cinta,.sello{transition:none!important}}
 </style>
 
 <canvas id="confeti" aria-hidden="true"></canvas>
@@ -106,9 +105,7 @@ input[type=range]{width:100%;accent-color:var(--lila-f)}
   <img class="logo" src="__LOGO__" alt="Feminario">
 
   <section class="hero">
-    <img class="estrella e1" src="__E1__" alt="">
-    <img class="estrella e2" src="__E2__" alt="">
-    <span class="eyebrow">Club 365 · Graduación 2026</span>
+    <span class="eyebrow">Graduación Club 365</span>
     <h1 id="saludo">Llegó tu diploma</h1>
     <p id="saludo-p"></p>
   </section>
@@ -122,7 +119,7 @@ input[type=range]{width:100%;accent-color:var(--lila-f)}
     <div class="rollo abajo"></div>
     <div class="cinta"></div>
     <button class="sello" id="sello" aria-label="Abrir mi diploma"><img src="__WM__" alt=""></button>
-    <div class="pista">Toca el sello para abrirlo</div>
+    <div class="pista">Toca el pergamino para abrirlo</div>
   </div>
 
   <section class="acciones" id="acciones" hidden>
@@ -179,7 +176,7 @@ const FEMINARIO_URL = "https://www.feminario.co/accede-a-membresia-feminario";
 const COMENTARIO = "Conoce Feminario aquí 👉 " + FEMINARIO_URL;
 const FRASE = "Porque una economía que nos excluye, es una economía incompleta.";
 const W = 2200, H = 1700;
-const PH = {cx:1100, cy:508, r:112};       // círculo de la foto: debajo de CERTIFICA A, encima del nombre
+const PH = {cx:1100, cy:482, r:145};       // círculo de la foto: debajo de CERTIFICA A, encima del nombre
 const SW = 1600, SH = 1000;                // escena de graduación
 const SP = {cx:410, cy:600, r:190};        // foto en la escena
 const $ = id => document.getElementById(id);
@@ -239,34 +236,34 @@ function clampOff(img, z, ox, oy){
 function drawDiploma(ctx){
   ctx.save();
   ctx.fillStyle = "#E8E9F6"; ctx.fillRect(0,0,W,H);
-  if(WM){ ctx.globalAlpha = 0.11; ctx.drawImage(WM, 662, 500, 881, 881); ctx.globalAlpha = 1; }
+  if(WM){ ctx.globalAlpha = 0.11; ctx.drawImage(WM, 662, 520, 881, 881); ctx.globalAlpha = 1; }
   ctx.strokeStyle = "#4C4F68"; ctx.lineWidth = 4.5; ctx.strokeRect(60,60,W-120,H-120);
   ctx.strokeStyle = "#C2CBFF"; ctx.lineWidth = 2; ctx.strokeRect(84,84,W-168,H-168);
-  if(LOGO) ctx.drawImage(LOGO, 904, 128, 393, 118.3);
+  if(LOGO) ctx.drawImage(LOGO, 904, 106, 393, 118.3);
 
   ctx.textBaseline = "alphabetic"; ctx.fillStyle = "#4C4F68";
-  ctx.font = "500 51px Montserrat"; spaced(ctx, "CERTIFICA A", W/2, 348, 18.5);
+  ctx.font = "500 51px Montserrat"; spaced(ctx, "CERTIFICA A", W/2, 300, 18.5);
 
   const nombre = S.nombre || "Tu nombre";
   ctx.font = "700 100px MuseoModerno";
   const w100 = ctx.measureText(nombre).width;
   const size = Math.min(129.1, 1606/w100*100);
   ctx.font = `700 ${size}px MuseoModerno`; ctx.textAlign = "center";
-  ctx.fillText(nombre, W/2, 706 + 0.4235*size);
+  ctx.fillText(nombre, W/2, 726 + 0.4235*size);
 
   ctx.strokeStyle = "#7E84AE"; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(708,824); ctx.lineTo(1020,824); ctx.moveTo(1179,824); ctx.lineTo(1491,824); ctx.stroke();
-  if(SPARK) ctx.drawImage(SPARK, 1086, 802, 26, 42);
+  ctx.beginPath(); ctx.moveTo(708,844); ctx.lineTo(1020,844); ctx.moveTo(1179,844); ctx.lineTo(1491,844); ctx.stroke();
+  if(SPARK) ctx.drawImage(SPARK, 1086, 822, 26, 42);
 
-  ctx.font = "600 46.5px Montserrat"; ctx.fillStyle = "#4C4F68"; spaced(ctx, "EL 20 DE DICIEMBRE DE 2026", W/2, 914, 10.45);
+  ctx.font = "600 46.5px Montserrat"; ctx.fillStyle = "#4C4F68"; spaced(ctx, "EL 20 DE DICIEMBRE DE 2026", W/2, 934, 10.45);
 
   ctx.textAlign = "center";
   ctx.font = "600 60px MuseoModerno"; ctx.fillStyle = "#CEA2DD";
-  ctx.fillText("Construyó su autonomía económica", W/2, 1063);
+  ctx.fillText("Construyó su autonomía económica", W/2, 1083);
 
   ctx.font = "400 38px Montserrat"; ctx.fillStyle = "#3A3550";
   const lines = wrap(ctx, FRASE, 1600);
-  const y0 = lines.length === 1 ? 1210 : 1180;
+  const y0 = lines.length === 1 ? 1230 : 1200;
   lines.forEach((ln,i)=>ctx.fillText(ln, W/2, y0 + i*61));
 
   ctx.strokeStyle = "#7E84AE"; ctx.lineWidth = 2;
@@ -456,7 +453,7 @@ const primerNombre = () => S.nombre.split(/\s+/)[0];
 function textos(fase){
   const h = $("saludo"), p = $("saludo-p"), n = $("nota");
   if(fase === "sin-link"){ h.textContent = "Este diploma es personal"; p.textContent = "Ábrelo desde el link que te enviamos por WhatsApp o por correo."; return; }
-  if(fase === "cerrado"){ h.textContent = primerNombre() + ", llegó tu diploma"; p.textContent = "Un año construyendo tu autonomía económica merece abrirse con calma."; return; }
+  if(fase === "cerrado"){ h.textContent = primerNombre() + ", llegó tu diploma"; p.textContent = ""; return; }
   h.textContent = "Felicitaciones, " + primerNombre();
   if(!S.img){ p.textContent = "Toca el círculo de tu diploma para agregar tu foto."; n.textContent = "Cuando agregues tu foto podrás descargarlo y publicarlo."; }
   else { p.textContent = "Así quedó tu diploma. Toca tu foto si quieres acomodarla."; n.textContent = "LinkedIn se abre con el texto listo. Adjunta la imagen de tu diploma y pega en el primer comentario el link de Feminario, que te copiamos al tocar el botón."; }
@@ -469,8 +466,8 @@ async function abrir(){
   await listo; renderDiploma(); actualizarLinkedIn();
   stage.classList.remove("cerrado"); stage.classList.add("abierto");
   textos("abierto");
-  setTimeout(() => confetiEn(dc, .5, .45, 160), reduce ? 0 : 900);
-  setTimeout(() => { stage.classList.add("listo"); $("acciones").hidden = false; }, reduce ? 0 : 1500);
+  setTimeout(() => confetiEn(dc, .5, .45, 160), reduce ? 0 : 1300);
+  setTimeout(() => { stage.classList.add("listo"); $("acciones").hidden = false; }, reduce ? 0 : 1850);
 }
 stage.addEventListener("click", e => { if(stage.classList.contains("cerrado")) abrir(); });
 
