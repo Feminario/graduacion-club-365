@@ -284,18 +284,18 @@ function drawDiploma(ctx){
 
   ctx.textAlign = "center";
   ctx.font = "600 60px MuseoModerno"; ctx.fillStyle = "#CEA2DD";
-  ctx.fillText("Construyó su autonomía económica", W/2, 1083);
+  { const t = "Construyó su autonomía económica en el Club 365 de Feminario"; let fs = 60;
+    while(fs > 36 && (ctx.font = `600 ${fs}px MuseoModerno`, ctx.measureText(t).width > 1880)) fs -= 2;
+    ctx.fillText(t, W/2, 1083); }
 
   ctx.font = "400 38px Montserrat"; ctx.fillStyle = "#3A3550";
   const lines = wrap(ctx, FRASE, 1600);
   const y0 = lines.length === 1 ? 1230 : 1200;
   lines.forEach((ln,i)=>ctx.fillText(ln, W/2, y0 + i*61));
 
-  ctx.strokeStyle = "#7E84AE"; ctx.lineWidth = 2;
-  ctx.beginPath(); ctx.moveTo(489,1367); ctx.lineTo(929,1367); ctx.moveTo(1273,1367); ctx.lineTo(1710,1367); ctx.stroke();
+  // Sin firma: solo los nombres de Andrea y Tina
   ctx.fillStyle = "#4C4F68";
-  ctx.font = "600 40.3px Montserrat"; ctx.fillText("Andrea García", 709, 1418); ctx.fillText("Valentina González", 1491, 1418);
-  ctx.font = "400 29.2px Montserrat"; ctx.fillText("CEO de Feminario", 709, 1464); ctx.fillText("CEO de Feminario", 1491, 1464);
+  ctx.font = "600 40.3px Montserrat"; ctx.fillText("Andrea García", 709, 1430); ctx.fillText("Valentina González", 1491, 1430);
 
   // círculo de la foto
   const {cx,cy,r} = PH;
@@ -616,7 +616,7 @@ async function pdfDiploma(c){
   const J = window.jspdf && window.jspdf.jsPDF;
   if(!J) return null;
   const doc = new J({orientation:"landscape", unit:"pt", format:[792,612], compress:true});
-  doc.setProperties({title:"Diploma Club 365 - " + S.nombre, author:"Feminario", subject:"Construyó su autonomía económica"});
+  doc.setProperties({title:"Diploma Club 365 - " + S.nombre, author:"Feminario", subject:"Construyó su autonomía económica en el Club 365 de Feminario"});
   doc.addImage(c.toDataURL("image/jpeg", 0.95), "JPEG", 0, 0, 792, 612, undefined, "FAST");
   return doc.output("blob");
 }
