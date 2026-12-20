@@ -293,9 +293,10 @@ function drawDiploma(ctx){
   const y0 = lines.length === 1 ? 1230 : 1200;
   lines.forEach((ln,i)=>ctx.fillText(ln, W/2, y0 + i*61));
 
-  // Sin firma: solo los nombres de Andrea y Tina
+  // Sin raya de firma: nombre y cargo de Andrea y Tina
   ctx.fillStyle = "#4C4F68";
-  ctx.font = "600 40.3px Montserrat"; ctx.fillText("Andrea García", 709, 1430); ctx.fillText("Valentina González", 1491, 1430);
+  ctx.font = "600 40.3px Montserrat"; ctx.fillText("Andrea García", 709, 1418); ctx.fillText("Valentina González", 1491, 1418);
+  ctx.font = "400 29.2px Montserrat"; ctx.fillText("CEO de Feminario", 709, 1464); ctx.fillText("CEO de Feminario", 1491, 1464);
 
   // círculo de la foto
   const {cx,cy,r} = PH;

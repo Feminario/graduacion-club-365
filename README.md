@@ -4,7 +4,7 @@ Página de entrega de diplomas para las graduadas del Club 365.
 
 **Cómo funciona**
 1. Cada graduada recibe un link personal (`…/#d-<nombre en hex>`). No tiene que escribir nada: la página la saluda por su nombre y le entrega un pergamino que se desenrolla al tocarlo.
-2. El diploma es el diseño original de Feminario, con *Construyó su autonomía económica en el Club 365 de Feminario* (sin firmas: solo los nombres de Andrea y Tina), la frase “Porque una economía que nos excluye, es una economía incompleta.” y un círculo para la foto debajo de CERTIFICA A.
+2. El diploma es el diseño original de Feminario, con *Construyó su autonomía económica en el Club 365 de Feminario* (sin rayas de firma: nombre y cargo de Andrea y Tina), la frase “Porque una economía que nos excluye, es una economía incompleta.” y un círculo para la foto debajo de CERTIFICA A.
 3. Sube su foto y la acomoda en el círculo. Lo que ve es exactamente lo que descarga.
 4. Dos botones: **Descargar diploma** (PDF tamaño carta horizontal, con su foto) y **Publicar en LinkedIn** (texto listo; copia el link de Feminario para el primer comentario).
 5. Al tocar cualquiera de los dos aparece la escena *Graduación Club 365*: su foto con birrete animado, confeti y Andrea y Tina celebrando al lado.
